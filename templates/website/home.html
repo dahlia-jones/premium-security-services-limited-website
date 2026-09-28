@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block body_class %} homepage {% endblock %}
+
+{% block content %}
+
+<!-- ========= INTRODUCTION ========= -->
+<section class="home-hero" aria-labelledby="hero-title">
+    <div class="hero-content">
+        <p class="hero-eyebrow">Nations Trusted Security Provider</p>
+
+        <h1 id="hero-title">Premium Security Services Limited</h1>
+
+        <p class="hero-description">Reliable people. Practical solutions. A safer tomorrow
+            for your business, your people, and our communities.</p>
+
+        <div class="hero-actions">
+            <a class="button button-light" href="{% url 'website:services' %}">
+                Explore Our Services <span aria-hidden="true">→</span>
+            </a>
+
+            <a class="button button-light" href="{% url 'website:contact' %}">
+                Contact Us <span aria-hidden="true">→</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ========= GREEN TRUST BANNER SECTION =========== -->
+
+
+<section class="trust-banner" aria-label="Why choose pssl">
+    <div class="trust-banner-container">
+
+        <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+                <img
+                    class="trust-icon-image"
+                    src="{% static 'images/shield_checkmark.svg' %}"
+                    alt=""
+                >
+            </div> 
+            <div>
+                <h2>Years of Service</h2>
+                <p>Your partner in public safety</p>
+            </div>
+        </div>
+
+        <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true"> 
+                <img 
+                    class="trust-icon-image"
+                    src="{% static 'images/people_outline.svg' %}"
+                    alt=""
+                >
+            </div>
+            <div>
+                <h2>Trained Personnel</h2>
+                <p>Professional. Prepared. People-focused</p>
+            </div>
+        </div>
+
+    <div class="trust-item">
+        <div class="trust-icon" aria-hidden="true">
+            <img 
+                class="trust-icon-image"
+                src="{% static 'images/trinidadandtoabgo_map.svg' %}"
+                atl=""
+            >
+        </div>
+        <div>
+            <h2>Nationwide Support</h2>
+            <p>Serving clients across Trinidad and Tobago.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ======== ABOUT SECTION ========= -->
+<section class="home-about" aria-labelledby="home-about-title">
+    <div class="home-about-container">
+        <div class="home-about-content">
+            <p class="section-label">Who are we? ⎯⎯⎯⎯ </p>
+
+            <h2 class="home-about-title">
+                People. Protection. <br>
+                Peace of Mind
+            </h2>
+
+            <p class="home-about-description">
+                For 22 years, Premium Security Services Limited has provided
+                dependable security services across Trinidad and Tobago. <br>
+                <br>
+                PSSL is a fully accredited security provider committed to 
+                safeguarding communities, businesses, and public institutions 
+                across the nation. Our team delivers dependable protection with 
+                professionalism, integrity, and excellence.
+            </p>
+
+            <a class="home-about-button" href="{% url 'website:about' %}"> 
+                Discover Our Story
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <div class="home-about-image">
+            <img 
+                src="{% static 'images/two_officers.png' %}"
+                alt="PSSL male and female officers"
+            >
+            
+            <div class="home-about-image-label">
+                Serving Trinidad and Tobago since 2004
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======== SERVICES SECTION ========= -->
+ <section class="home-services" aria-labelledby="home-services-title">
+    <div class="home-services-container">
+
+        <div class="home-servies-content">
+            <p class="section-label"> Our Services ⎯⎯⎯⎯ </p>
+
+            <h2 id=" home-services-title">
+                Corporate and Institutional Security
+            </h2>
+            
+            <p>
+                Reliable protection for offices, government buildings, commercial centers, 
+                and public facilities. Our trained officers ensure a secure environment 
+                for staff, clients, and visitors.
+            </p>
+
+            <a class="home-services-button" href="{% url 'website:services' %}">
+                Discover Our Services
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+        <div class="home-services-cards">
+            <article class="services-card">
+                <img 
+                src="{% static 'images/officers_infront_building.png' %}"
+                alt="PSSL officers infront headoffice ">
+
+                <div class="services-card-content">
+                    <h3> Comprehensive Protection Services</h3>
+                    <p>
+                        PSSL offers full-spectrum security coverage designed 
+                        to prevent, manage, and respond to threats 
+                        before they escalate.
+                    </p>
+
+                    <a href="{% url 'website:services' %}">
+                        Learn More <span aria-hidden="true"></span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="services-card">
+                <img
+                    src="{% static 'images/officer_with_car.png' %}"
+                    alt="officer outside headoffice near pssl car"
+                >
+                <div class="services-card-content">
+                    <h3>Advanced Protection and Mobile Response</h3>
+
+                    <p>
+                        PSSL offers armed response units, mobile patrols, 
+                        personal protection services, and land surveillance 
+                    </p>
+
+                    <a href="{% url 'website:services' %}">
+                        Learn More <span aria-hidden="true"></span>
+                    </a>          
+                </div>
+            </article>
+
+            <article class="services-card">
+                <img
+                    src="{% static 'images/officer_with_laptop.png' %}"
+                    alt="officer in office with laptop"
+                >
+                <div class="services-card-content">
+                    <h3>Investigative, Courier & Consultancy Services</h3>
+
+                    <p>
+                        PSSL supports organisations with specialised services 
+                        including investigative assignments, confidential background 
+                        checks, secure courier operations, and comprehensive risk and 
+                        vulnerability assessments
+                    </p>
+
+                    <a href="{% url 'website:services' %}">
+                        Learn More <span aria-hidden="true"></span>
+                    </a>          
+                </div>
+            </article>
+
+        </div>
+        
+
+    </div>
+
+ </section>
+
+{% endblock %}

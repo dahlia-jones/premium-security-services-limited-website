@@ -1,0 +1,333 @@
+<!--This is a a master HTML file that defines a common website 
+layout and structure (like headers, navigation bars, and footers)
+so multiple pages or sub-apps can reuse it through template inheritance
+-->
+
+<!-- Contains everything shared by all the other pages-->
+{% load static %}
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+    <meta charset="UTF-8">
+    <meta 
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <meta 
+        name="description"
+        content="Premium Security Services limited. Nations Trusted Security Provider"
+    >
+
+    <title>
+        {% block title %}
+            Premium Security Services Limited
+        {% endblock %}
+    </title>
+
+    <link 
+        rel="stylesheet"
+        href = "{% static 'css/styles.css' %}"
+    >
+
+</head>
+
+<body id="top" class="{% block body_class %}{% endblock %}">
+
+    <!-- ============ SHARED HEADER ============ -->
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <!-- ======= COMPANY LOGO ======= -->
+
+            <a 
+                href="{% url 'website:home' %}"
+                class="company-logo"
+                aria-label="Premium Security Services Limited. homepage"
+            >
+                <img 
+                    src="{% static 'images/pssl-transparent-logo.png' %}"
+                    alt="Premium Secutirty Services Limted Company Logo"
+                >
+                <span class="company-name">PSSL</span>
+            </a>
+
+            <!-- ======= MOBILE MENU BUTTON ======= -->
+             <button 
+                class="mobile-button-menu"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="main-navigation"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- ====== MAIN NAVIGATION ======== -->
+
+            <nav 
+                class="main-navigation"
+                id="main-navigation"
+                aria-label="Main Navigation"
+            >
+                <ul class="navigation-list">
+                    <li>
+                        <a href="{% url 'website:home' %}">Home</a>
+                    </li>
+
+                    <li class="dropdown">
+
+                        <button
+                            class="dropdown-toggle"
+                            type="button"
+                            aria-expanded="false"
+                        >
+                            About Us
+
+                            <span aria-hidden="true"></span>   
+
+                        </button>
+
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a href="{% url 'website:about' %}">Our Company</a>
+                            </li>
+
+                            <li>
+                                <a href="{% url 'website:about' %}#mission-vision">Mission and Vision</a>
+                            </li>
+
+                            <li>
+                                <a href="{% url 'website:about' %}#leadership">Executive Team</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'website:services' %}">Services</a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'website:careers' %}">Careers</a>
+                    </li>
+
+                    <li class="dropdown">
+
+                        <button
+                            class="dropdown-toggle"
+                            type="button"
+                            aria-expanded="false"
+                        >
+                            Contact
+
+                            <span aria-hidden="true"></span>   
+
+                        </button>
+
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a href="{% url 'website:contact' %}">
+                                    Contact Us
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{% url 'website:contact' %}">
+                                    Corporate Office
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- ======== SEARCH ========= -->
+
+            <div class="header-search">
+
+                <button
+                    class="search-button"
+                    type="button"
+                    aria-label="Open website search"
+                    aria-expanded="false"
+                    aria-controls="search-form"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="16" y1="16" x2="21" y2="21"></line>
+                    </svg>
+                </button>
+
+                <form
+                    class="search-form"
+                    id="search-form"
+                    action=""
+                    method="get"
+                    role="search"
+                    hidden
+                >
+                    <label class="visually-hidden" for="site-search">
+                        Search
+                    </label>
+
+                    <input
+                        type="search"
+                        id="site-search"
+                        name="q"
+                        placeholder="Search"
+                    >
+
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- ========== PAGE CONTENT =========== -->
+     <main id="main-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+     <!-- ==================== FOOTER ==================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <!-- Footer heading -->
+            <div class="footer-heading">
+
+                <a
+                    href="{% url 'website:home' %}"
+                    class="footer-logo"
+                    aria-label="Premium Security Services Limited. home page"
+                >
+                    <img
+                        src="{% static 'images/pssl-logo.png' %}"
+                        alt="Premium Security Services Ltd. logo"
+                    >
+                </a>
+
+                <a href="#top" class="back-to-top">
+                    <span aria-hidden="true">↑</span>
+                    Back to top
+                </a>
+
+            </div>
+
+            <hr class="footer-divider">
+
+            <!-- Footer links -->
+            <div class="footer-columns">
+                <section class="footer-column">
+                    <h2>Contact PSSL</h2>
+
+                    <address>
+                        3 Mulchan Seuchan Road, Chaguanas, Trinidad and Tobago <br>
+                        Trinidad and Tobago
+                    </address>
+
+                    <ul>
+                        <li>
+                            <a href="mailto:admin@pssltrinidad.com">
+                                admin@pssltrinidad.com
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="footer-column">
+                    <h2>Quick Links</h2>
+
+                    <ul>
+                        <li><a href="{% url 'website:about' %}">About Us</a></li>
+
+                        <li><a href="{% url 'website:services' %}">Our Services</a></li>
+
+                        <li><a href="{% url 'website:careers' %}">Careers</a></li>
+
+                        <li><a href="{% url 'website:contact' %}">Contact Us</a></li>
+                    </ul>
+                </section>
+
+                <section class="footer-column">
+                    <h2>Careers</h2>
+
+                    <ul>
+                        <li><a href="{% url 'website:careers' %}">Current Opportunities</a></li>
+
+                        <li><a href="{% url 'website:careers' %}#submit-resume">Submit Your Résumé</a></li>
+                    </ul>
+                </section>
+
+                <section class="footer-column">
+                    <h2>Policies and Information</h2>
+
+                    <ul>
+                        <li><a href="{% url 'website:privacy' %}">Privacy Notice</a></li>
+
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Bottom section -->
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; {% now "Y" %} Premium Security Services Ltd.
+                    All rights reserved.
+                </p>
+
+                <ul
+                    class="social-links"
+                    aria-label="PSSL social media accounts"
+                >
+                    <li>
+                        <a
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="PSSL on Facebook"
+                        >
+                            Facebook
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="PSSL on Instagram"
+                        >
+                            Instagram
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Website JavaScript -->
+    <script src="{% static 'js/main.js' %}"></script>
+
+    {% block extra_javascript %}
+    {% endblock %}
+
+</body>
+
+</html>
