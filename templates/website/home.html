@@ -11,10 +11,12 @@
     <div class="hero-content">
         <p class="hero-eyebrow">Nations Trusted Security Provider</p>
 
-        <h1 id="hero-title">Premium Security Services Limited</h1>
+        <h1 id="hero-title">Premium Security Services Ltd.</h1>
 
-        <p class="hero-description">Reliable people. Practical solutions. A safer tomorrow
-            for your business, your people, and our communities.</p>
+        <p class="hero-description">
+            Committed To Protection <br>
+            Driven By Excellence
+        </p>
 
         <div class="hero-actions">
             <a class="button button-light" href="{% url 'website:services' %}">
@@ -85,23 +87,48 @@
 
             <h2 class="home-about-title">
                 People. Protection. <br>
-                Peace of Mind
+                Peace of Mind.
             </h2>
 
             <p class="home-about-description">
                 For 22 years, Premium Security Services Limited has provided
                 dependable security services across Trinidad and Tobago. <br>
                 <br>
-                PSSL is a fully accredited security provider committed to 
-                safeguarding communities, businesses, and public institutions 
-                across the nation. Our team delivers dependable protection with 
-                professionalism, integrity, and excellence.
+                PSSL offers disciplined, well-trained officers and reliable 
+                protection solutions for businesses and organisations.
             </p>
 
-            <a class="home-about-button" href="{% url 'website:about' %}"> 
-                Discover Our Story
-                <span aria-hidden="true"></span>
-            </a>
+            <div class="home-svg-icon">
+
+                <div class="home-value">
+                    <img
+                        class="home-svg-icon-image"
+                        src="{% static 'images/home-professional.svg' %}"
+                        alt=""
+                    >
+                    <p>Professionalism</p>
+                </div>
+
+                <div class="home-value">
+                    <img
+                        class="home-svg-icon-image"
+                        src="{% static 'images/home-integrity.svg' %}"
+                        alt=""
+                    >
+                    <p>Integrity</p>
+                </div>
+
+                <div class="home-value">
+                    <img
+                        class="home-svg-icon-image"
+                        src="{% static 'images/home-excellence.svg' %}"
+                        alt=""
+                    >
+                    <p>Excellence</p>
+                </div>
+
+            </div>
+            
         </div>
 
         <div class="home-about-image">
@@ -109,9 +136,14 @@
                 src="{% static 'images/two_officers.png' %}"
                 alt="PSSL male and female officers"
             >
-            
+
             <div class="home-about-image-label">
-                Serving Trinidad and Tobago since 2004
+
+                <a class="home-about-button" href="{% url 'website:about' %}"> 
+                Discover Our Story
+                <span aria-hidden="true"></span>
+               </a>
+               
             </div>
         </div>
     </div>
@@ -121,10 +153,10 @@
  <section class="home-services" aria-labelledby="home-services-title">
     <div class="home-services-container">
 
-        <div class="home-servies-content">
+        <div class="home-services-content">
             <p class="section-label"> Our Services ⎯⎯⎯⎯ </p>
 
-            <h2 id=" home-services-title">
+            <h2 class="home-services-title" id="home-services-title">
                 Corporate and Institutional Security
             </h2>
             
@@ -204,6 +236,122 @@
 
     </div>
 
+ </section>
+
+ <!-- ========= FREQUENTLY ASKED QUESTIONS ========= -->
+
+ <section class="home-faq" aria-labelledby="home-faq-title">
+    <div class="home-faq-container">
+
+        <div class="home-faq-content">
+            <p class="section-label">Frequently Asked Questions ⎯⎯⎯⎯ </p>
+            
+            <h2 id="home-faq-title">
+                How Can <br>
+                We Help?
+            </h2>
+            
+            <p>
+                Find answers to common questions about our services, coverage and careers.
+            </p>
+
+            <a class="home-faq-button" href="{% url 'website:contact' %}">
+                Contact Us <span aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <div class="home-faq-list">
+            <details class="home-faq-item">
+                <summary>
+                    <span>Are Your Security Officers Trained and Certified?</span>
+                    <span class="home-faq-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="home-faq-answer">
+                    <p>
+                        All PSSL officers undergo a rigorous induction programme 
+                        that includes customer service, legal procedures, 
+                        firearm and ammunition protocols, emergency drills, conflict 
+                        management, first aid, access control, leadership training, and
+                        communication procedures.
+                    </p>
+                </div>
+            </details>
+
+            <details class="home-faq-item">
+                <summary>
+                    <span>How Do I Apply For A Job At PSSL?</span>
+                    <span class="home-faq-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="home-faq-answer">
+                    <p>
+                        Applicants can submit their résumé and cover letter on 
+                        our website. Candidates must meet the recruitment 
+                        requirements listed in our policy.
+                    </p>
+                </div>
+            </details>
+
+            <details class="home-faq-item">
+                <summary>
+                    <span>What Are The Requirements To Work At PSSL?</span>
+                    <span class="home-faq-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="home-faq-answer">
+                    <p>To be eligible for employment, applicants must: </p>
+                    <ul>
+                        <li>Be a national of Trinidad  &amp; Tobago (ages 20–45)</li>
+                        <li>Possess valid ID (National ID, Driver’s Permit, or Birth Certificate)</li>
+                        <li>Be in good mental and physical health, supported by a medical certificate</li>
+                        <li>Have at least 3 CXC passes or relevant experience</li>
+                        <li>Hold a clean Police Certificate of Character</li>
+                        <li>Have valid Precept and FUEC (for armed positions)</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="home-faq-item">
+                <summary>
+                    <span>Does PSSL Require Drug Testing?</span>
+                    <span class="home-faq-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="home-faq-answer">
+                    <p>
+                        All applicants must pass a pre-employment drug and
+                        alcohol screening. Random testing is also conducted 
+                        for active officers, in accordance with company policy.
+                    </p>
+                </div>
+            </details>
+
+            <details class="home-faq-item">
+                <summary>
+                    <span>Does PSSL Operate Nationwide?</span>
+                    <span class="home-faq-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="home-faq-answer">
+                    <p>
+                        PSSL maintains a zonal structure with teams 
+                        operating across Trinidad and Tobago to ensure 
+                        rapid supervision, deployment, and response.
+                    </p>
+                </div>
+            </details>
+
+            <details class="home-faq-item">
+                <summary>
+                    <span>Does PSSL Conduct Background Checks?</span>
+                    <span class="home-faq-icon" aria-hidden="true"></span>
+                </summary>
+                <div class="home-faq-answer">
+                    <p>
+                        PSSL conducts investigative and background 
+                        checks as part of its client services and 
+                        internal vetting processes.
+                    </p>
+                </div>
+            </details>
+        </div>
+    </div>
  </section>
 
 {% endblock %}

@@ -15,20 +15,21 @@ so multiple pages or sub-apps can reuse it through template inheritance
     >
     <meta 
         name="description"
-        content="Premium Security Services limited. Nations Trusted Security Provider"
+        content="Premium Security Services Ltd. Nations Trusted Security Provider"
     >
 
     <title>
         {% block title %}
-            Premium Security Services Limited
+            Premium Security Services Ltd.
         {% endblock %}
     </title>
 
     <link 
         rel="stylesheet"
-        href = "{% static 'css/styles.css' %}"
+        href="{% static 'css/styles.css' %}?v=3"
     >
 
+    <script src="{% static 'js/main.js' %}" defer></script>
 </head>
 
 <body id="top" class="{% block body_class %}{% endblock %}">
@@ -49,7 +50,14 @@ so multiple pages or sub-apps can reuse it through template inheritance
                     src="{% static 'images/pssl-transparent-logo.png' %}"
                     alt="Premium Secutirty Services Limted Company Logo"
                 >
-                <span class="company-name">PSSL</span>
+                <span class="company-name">
+                    Premium Security<br>
+                    Servivces Ltd.
+                </span>
+
+                <span class="company-location">
+                    Trinidad and Tobago
+                </span>
             </a>
 
             <!-- ======= MOBILE MENU BUTTON ======= -->
@@ -78,29 +86,32 @@ so multiple pages or sub-apps can reuse it through template inheritance
                     </li>
 
                     <li class="dropdown">
+                        <div class="dropdown-heading">
+                            <a href="{% url 'website:about' %}">About Us</a>
 
-                        <button
-                            class="dropdown-toggle"
-                            type="button"
-                            aria-expanded="false"
-                        >
-                            About Us
-
-                            <span aria-hidden="true"></span>   
-
+                            <button
+                                class="dropdown-toggle"
+                                type="button"
+                                aria-label="Show About Us options"
+                                aria-expanded="false"
+                                aria-controls="about-dropdown"
+                            >
+        
+                                <span aria-hidden="true"></span>   
                         </button>
+                        </div>
 
-                        <ul class="dropdown-menu">
+                        <ul class="dropdown-menu" id="about-dropdown">
                             <li>
-                                <a href="{% url 'website:about' %}">Our Company</a>
+                                <a href="{% url 'website:our_story' %}">Our Story</a>
                             </li>
 
                             <li>
-                                <a href="{% url 'website:about' %}#mission-vision">Mission and Vision</a>
+                                <a href="{% url 'website:mission_and_vision' %}#mission-vision">Mission and Vision</a>
                             </li>
 
                             <li>
-                                <a href="{% url 'website:about' %}#leadership">Executive Team</a>
+                                <a href="{% url 'website:executive_team' %}#leadership">Executive Team</a>
                             </li>
                         </ul>
                     </li>
@@ -200,126 +211,81 @@ so multiple pages or sub-apps can reuse it through template inheritance
      <!-- ==================== FOOTER ==================== -->
 
     <footer class="site-footer">
+    <div class="footer-container">
 
-        <div class="footer-container">
-
-            <!-- Footer heading -->
-            <div class="footer-heading">
-
-                <a
-                    href="{% url 'website:home' %}"
-                    class="footer-logo"
-                    aria-label="Premium Security Services Limited. home page"
-                >
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a href="{% url 'website:home' %}" aria-label="PSSL home page">
                     <img
-                        src="{% static 'images/pssl-logo.png' %}"
-                        alt="Premium Security Services Ltd. logo"
+                        src="{% static 'images/pssl-transparent-logo.png' %}"
+                        alt="Premium Security Services Ltd."
                     >
                 </a>
-
-                <a href="#top" class="back-to-top">
-                    <span aria-hidden="true">↑</span>
-                    Back to top
-                </a>
-
+                <p>People · Protection · Peace of Mind</p>
             </div>
 
-            <hr class="footer-divider">
-
-            <!-- Footer links -->
-            <div class="footer-columns">
-                <section class="footer-column">
-                    <h2>Contact PSSL</h2>
-
-                    <address>
-                        3 Mulchan Seuchan Road, Chaguanas, Trinidad and Tobago <br>
-                        Trinidad and Tobago
-                    </address>
-
-                    <ul>
-                        <li>
-                            <a href="mailto:admin@pssltrinidad.com">
-                                admin@pssltrinidad.com
-                            </a>
-                        </li>
-                    </ul>
-                </section>
-
-                <section class="footer-column">
-                    <h2>Quick Links</h2>
-
-                    <ul>
-                        <li><a href="{% url 'website:about' %}">About Us</a></li>
-
-                        <li><a href="{% url 'website:services' %}">Our Services</a></li>
-
-                        <li><a href="{% url 'website:careers' %}">Careers</a></li>
-
-                        <li><a href="{% url 'website:contact' %}">Contact Us</a></li>
-                    </ul>
-                </section>
-
-                <section class="footer-column">
-                    <h2>Careers</h2>
-
-                    <ul>
-                        <li><a href="{% url 'website:careers' %}">Current Opportunities</a></li>
-
-                        <li><a href="{% url 'website:careers' %}#submit-resume">Submit Your Résumé</a></li>
-                    </ul>
-                </section>
-
-                <section class="footer-column">
-                    <h2>Policies and Information</h2>
-
-                    <ul>
-                        <li><a href="{% url 'website:privacy' %}">Privacy Notice</a></li>
-
-                    </ul>
-                </section>
-            </div>
-
-            <!-- Bottom section -->
-            <div class="footer-bottom">
-
-                <p>
-                    &copy; {% now "Y" %} Premium Security Services Ltd.
-                    All rights reserved.
-                </p>
-
-                <ul
-                    class="social-links"
-                    aria-label="PSSL social media accounts"
-                >
-                    <li>
-                        <a
-                            href="#"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="PSSL on Facebook"
-                        >
-                            Facebook
-                        </a>
-                    </li>
-
-                    <li>
-                        <a
-                            href="#"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="PSSL on Instagram"
-                        >
-                            Instagram
-                        </a>
-                    </li>
-
+            <nav class="footer-column" aria-label="Footer navigation">
+                <h2>Quick Links</h2>
+                <ul>
+                    <li><a href="{% url 'website:home' %}">Home</a></li>
+                    <li><a href="{% url 'website:about' %}">About Us</a></li>
+                    <li><a href="{% url 'website:services' %}">Services</a></li>
+                    <li><a href="{% url 'website:careers' %}">Careers</a></li>
+                    <li><a href="{% url 'website:contact' %}">Contact</a></li>
                 </ul>
+            </nav>
 
+            <div class="footer-column">
+                <h2>Our Location</h2>
+                <address>
+                    3 Mulchan Seuchan Road<br>
+                    Chaguanas, Trinidad and Tobago
+                </address>
             </div>
 
+            <div class="footer-column">
+                <h2>Get in Touch</h2>
+                <ul>
+                    <li>
+                        <a href="mailto:admin@pssltrinidad.com">
+                            admin@pssltrinidad.com
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'website:contact' %}">
+                            Send an enquiry
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'website:careers' %}#submit-resume">
+                            Submit your résumé
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-column footer-connect">
+                <h2>Connect With Us</h2>
+
+                <!-- Add your verified social media URLs here when ready. -->
+                <p>Follow PSSL for news and updates.</p>
+
+                <a class="footer-back-to-top" href="#top">
+                    Back to top <span aria-hidden="true">↑</span>
+                </a>
+            </div>
         </div>
 
-    </footer>
+        <div class="footer-bottom">
+            <p>
+                &copy; {% now "Y" %} Premium Security Services Ltd.
+                All rights reserved.
+            </p>
+
+            <a href="{% url 'website:privacy' %}">Privacy Notice</a>
+        </div>
+
+    </div>
 
 
     <!-- Website JavaScript -->

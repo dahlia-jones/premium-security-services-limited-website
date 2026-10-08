@@ -1,32 +1,732 @@
 {% extends "base.html" %}
+{% block body_class %}about-page{% endblock %}
+{% load static %}
 
 {% block title %}
     About Us | Premium Security Services Limited
 {% endblock %}
 
 {% block content %}
-    <section class="page-section">
-        <h1>About Us</h1>
 
-        <p>
-            Learn about Premium Security Services Limited, our history,
-            values and commitment to professional security services.
-        </p>
+<!-- ============== ABOUT US HERO BANNER ============== -->
+    <section class="about-hero-banner"   aria-labelledby="about-hero-title">
+        <div class="about-hero-banner-overlay" aria-hidden="true"></div>
+        
+        <div class="about-hero-banner-content">
+            <p class="section-label">About Us</p>
+
+            <h1 id="about-hero-title">
+                People. Protection. <br>
+                A Safer Tomorrow. 
+            </h1>
+
+            <p>Premium Security Services Limited has 
+                been a trusted partner in safety, security and peace
+                of mind across Trinidad and Tobago.
+            </p>
+        </div>
+    </section>
+
+<!-- ============== ABOUT US NAVIGATION ============== -->
+
+    <nav class="about-navigation" aria-label="About Us Section">
+        <a class="about-navigation-svg" href="#our-story">
+            <div class="about-svg-icon" aria-hidden="true">
+                <img
+                    class="about-svg-icon-image"
+                    src="{% static 'images/cream-building.svg' %}"
+                    alt=""
+                >
+            </div> 
+
+            <span>Our Story</span> 
+        </a>
+
+       <a class="about-navigation-svg" href="#mission-vision">
+            <div class="about-svg-icon" aria-hidden="true">
+                <img
+                    class="about-svg-icon-image"
+                    src="{% static 'images/cream-target.svg' %}"
+                    alt=""
+                >
+            </div> 
+
+            <span>Mission  &amp; Vision</span> 
+        </a>
+
+        <a class="about-navigation-svg" href="#executive-team">
+            <div class="about-svg-icon" aria-hidden="true">
+                <img
+                    class="about-svg-icon-image"
+                    src="{% static 'images/people_outline.svg' %}"
+                    alt=""
+                >
+            </div> 
+
+            <span>Executive Team</span> 
+        </a>
+
+        <a class="about-navigation-svg" href="#our-journey">
+            <div class="about-svg-icon" aria-hidden="true">
+                <img
+                    class="about-svg-icon-image"
+                    src="{% static 'images/cream-map.svg' %}"
+                    alt=""
+                >
+            </div> 
+
+            <span>Our Journey</span> 
+        </a>
+
+        <a class="about-navigation-svg" href="#different">
+            <div class="about-svg-icon" aria-hidden="true">
+                <img
+                    class="about-svg-icon-image"
+                    src="{% static 'images/cream-shield.svg' %}"
+                    alt=""
+                >
+            </div> 
+
+            <span>What Makes Us Different</span> 
+        </a>
+    </nav>
+
+<!-- ========== OUR STORY ========== -->
+    <section class="about-our-story" id="our-story" aria-labelledby="about-our-story-title">
+        <div class="about-our-story-container">
+            
+            <div class="about-our-story-content">
+                <p class="section-label">Our Story  ⎯⎯⎯⎯</p>
+
+                <h2 class="about-our-story-title" id="about-our-story-title"> 
+                    How it Started
+                </h2>
+
+                <p class="about-our-story-description">
+                    Premium Security Services Ltd. (PSSL) was established in 2004 
+                    with a clear purpose: to provide organisations across Trinidad 
+                    and Tobago with reliable, disciplined, and highly trained security personnel. 
+                    Recognising the increasing need for safe and secure business environments, 
+                    PSSL was formed by experienced former law-enforcement and military professionals 
+                    who brought decades of training, leadership, and operational expertise to the private 
+                    security sector. 
+                </p>
+                <p class="about-our-story-description">
+                    From day one, the company’s foundation was built on strong values — discipline, professionalism, 
+                    and excellence. This commitment has guided PSSL’s growth and reputation for over two decades.
+                </p>
+
+                <a class="about-our-story-link" href="#our-journey">
+                    Our Journey
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+
+<!-- ========= Statistics on About Our Story Image ========= -->
+            <div class="about-our-story-media">
+                <div class="about-our-story-img">
+                    <img 
+                    src="{% static 'images/ae65bcd9-e5e6-4513-b0a9-24f7b9f197c0.png' %}"
+                    alt="Officer opening door for customer"
+                    loading="lazy"
+                    >
+                </div>
+    
+                <aside class="about-our-story-stats" aria-label="PSSL at a glance">
+
+                    <div class="stat-item">
+                        <img
+                            class="stat-icon"
+                            src="{% static 'images/ourstory-shield.svg' %}"
+                            alt=""
+                        >
+
+                        <div class="stat-text">
+                            <span class="stat-number">20+</span>
+                            <span class="stat-label">Years of Service</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-item">
+                        <img
+                            class="stat-icon"
+                            src="{% static 'images/ourstory-users.svg' %}"
+                            alt=""
+                        >
+
+                        <div class="stat-text">
+                            <span class="stat-number">250+</span>
+                            <span class="stat-label">Security Professionals</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-item">
+                        <img
+                            class="stat-icon"
+                            src="{% static 'images/trinidadandtobago_map.svg' %}"
+                            alt=""
+                        >
+
+                        <div class="stat-text">
+                            <span class="stat-number">Nationwide</span>
+                            <span class="stat-label">
+                                Support Across Trinidad &amp; Tobago
+                            </span>
+                        </div>
+                    </div>
+
+                </aside>
+            </div>
+        </div>
     </section>
 
 
-    <section id="mission-vision">
-        <h2>Our Mission and Vision</h2>
+<!-- ========== MISSION AND VISION =========== -->
 
-        <h3>Our Mission</h3>
-        <p>Your mission statement goes here.</p>
+    <section class="about-mission-vision" id="mission-vision" aria-labelledby="about-mission-vission-title">
+        
+        <div class="about-mission-vission-container">
+            <div class="about-mission-vission-content">
+                <p class="section-label">Mission and Vision ⎯⎯⎯⎯</p>
+            </div>
 
-        <h3>Our Vision</h3>
-        <p>Your vision statement goes here.</p>
+            <div class="about-mission-vision-layout">
+                <div class="about-mission-vision-grid">
+
+                    <!-- Mission Grid -->
+
+                    <article class="mission-vision-card">
+                        <div class="mission-vision-card-heading">
+                            <img 
+                                class="mission-vision-card-icon-image"
+                                src="{% static 'images/target.svg' %}"
+                                atl=" "
+                                aria-hidden="true"
+                            >
+                            <h3>Our Mission</h3>
+                        </div>
+                                
+                        <p>
+                            Our mission is to deliver dependable, high-quality 
+                            security services through disciplined officers, professional 
+                            conduct, and continuous training. We are committed to providing 
+                            effective guardianship for every client, ensuring their people, 
+                            property, and operations remain safe at all times.
+                        </p>
+                    </article>
+
+                <!-- Vision Card -->
+
+                <article class="mission-vision-card">
+                    <div class="mission-vision-card-heading">
+                        <img 
+                            class="mission-vision-card-icon-image"
+                            src="{% static 'images/eye.svg' %}"
+                            atl=" "
+                            aria-hidden="true"
+                        >
+                        <h3>Our Vision</h3>
+                    </div>
+                     
+                    <p>
+                        Our vision is to sustain an elite, efficient, and highly 
+                        trained security unit that sets the national standard for 
+                        professionalism and operational excellence. We aim to be 
+                        the leading provider of protective services across Trinidad 
+                        and Tobago, trusted for our integrity, reliability, 
+                        and unwavering commitment to safeguarding our clients and their assets.
+                    </p>
+                </article>
+            </div>
+
+            <!-- Quote beside the cards -->
+            <blockquote class="about-mission-vision-quote">
+                <span
+                    class="about-mission-vision-quote-mark"
+                    aria-hidden="true"
+                >
+                    &ldquo;
+                </span>
+
+                <p>
+                    A safer Trinidad and Tobago through professionalism,
+                    partnership and people.
+                </p>
+            </blockquote>
+        </div> 
+    </section>
+     
+<!-- ========== OUR JOURNEY ========== -->
+
+    <section class="about-journey" id="our-journey" aria-labelledby="about-journey-title">
+        <div class="about-journey-container">
+            
+            <div class="about-journey-content">
+                <p class="section-label">Our Journey ⎯⎯⎯⎯</p>
+
+                <h2 class="about-journey-title"
+                    id="our-journey-title"
+                >
+                    Key Milestones
+                </h2>
+            
+                <p class="journey-introduction">
+                    PSSL has expanded into a nationwide operation, 
+                    serving major corporate, financial, and government 
+                    institutions
+                </p>
+            </div>
+
+            <div class="about-journey-timeline-wrapper">
+
+                <button class="about-journey-arrow about-journey-arrow-previous"
+                    type="button"
+                    aria-label="Scroll to earlier milestones"
+                    aria-controls="about-journey-timeline"
+                >
+                    <span aria-hidden="true"></span>
+                </button>
+
+                 <ol
+                    class="about-journey-timeline"
+                    id="about-journey-timeline"
+                    tabindex="0"
+                    aria-label="PSSL company milestones"
+                >   
+
+                    <!-- Milestone 1 -->
+                    <li class="about-journey-timeline-item">
+                        <div class="about-journey-timeline-marker">
+                            <img
+                                src="{% static 'images/pssl-journey-2004.png' %}"
+                                alt=""
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <span class="about-journey-timeline-year">2004</span>
+
+                        <h3>PSSL Established</h3>
+
+                        <p>
+                            The beginning of our commitment to professional
+                            security services.
+                        </p>
+                    </li>
+
+                    <!-- Milestone 2 -->
+                    <li class="about-journey-timeline-item">
+                        <div class="about-journey-timeline-marker">
+                            <img
+                                src="{% static 'images/pssl-journey-2008.png' %}"
+                                alt=""
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <span class="about-journey-timeline-year">2008</span>
+
+                        <h3>Service Expansion</h3>
+
+                        <p>
+                            Expanded our capabilities to serve a growing
+                            range of clients and industries.
+                        </p>
+                    </li>
+
+                    <!-- Milestone 3 -->
+                    <li class="about-journey-timeline-item">
+                        <div class="about-journey-timeline-marker">
+                            <img
+                                src="{% static 'images/pssl-journey-2012.png' %}"
+                                alt=""
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <span class="about-journey-timeline-year">2012</span>
+
+                        <h3>Growing Our Presence</h3>
+
+                        <p>
+                            Strengthened our operations and expanded our
+                            security presence.
+                        </p>
+                    </li>
+
+                    <!-- Milestone 4 -->
+                    <li class="about-journey-timeline-item">
+                        <div class="about-journey-timeline-marker">
+                            <img
+                                src="{% static 'images/pssl-journey-2016.png' %}"
+                                alt=""
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <span class="about-journey-timeline-year">2016</span>
+
+                        <h3>Investing in Excellence</h3>
+
+                        <p>
+                            Continued investment in training, people,
+                            technology and operational standards.
+                        </p>
+                    </li>
+
+                    <!-- Milestone 5 -->
+                    <li class="about-journey-timeline-item">
+                        <div class="about-journey-timeline-marker">
+                            <img
+                                src="{% static 'images/pssl-journey-2020.png' %}"
+                                alt=""
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <span class="about-journey-timeline-year">2020</span>
+
+                        <h3>Continued Growth</h3>
+
+                        <p>
+                            Strengthened our commitment to innovation,
+                            resilience and dependable service.
+                        </p>
+                    </li>
+
+                    <!-- Milestone 6 -->
+                    <li class="about-journey-timeline-item">
+                        <div class="about-journey-timeline-marker">
+                            <img
+                                src="{% static 'images/pssl-journey-2026.png' %}"
+                                alt=""
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <span class="about-journey-timeline-year">2026</span>
+
+                        <h3>22 Years of Service</h3>
+
+                        <p>
+                            Celebrating more than two decades of protecting
+                            people, property and communities.
+                        </p>
+                    </li>
+
+                </ol>
+
+                <button
+                    class="about-journey-arrow about-journey-arrow-next"
+                    type="button"
+                    aria-label="Scroll to later milestones"
+                    aria-controls="about-journey-timeline"
+                >
+                    <span aria-hidden="true">›</span>
+                </button>
+            </div>
+        </div>
     </section>
 
-    <section id="leadership">
-    <h2>Executive Team</h2>
+<!-- ========== EXECUTIVE TEAM ========== -->
+    <section class="about-executive-team" id="about-executive-team-title" aria-labelledby="about-executive-team-title">
+        
+        <div class="about-executive-team-container">
+            
+            <div class="about-executive-team-content">
+                <p class="section-label">Executive Team</p>
+
+                <h2 class="about-executive-team-title"
+                    id="executive-team-title"
+                >
+                    Leadership <br>
+                    You can Trust
+                </h2>
+
+                <p>
+                    Our executive team brings together extensive
+                    industry experience and a shared commitment to
+                    excellence, integrity and service.
+                </p>
+
+                <a class="about-executive-button" href="{% url 'website:executive_team' %}">
+                    Meet Our Team
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+
+            <!-- Executive cards -->
+
+            <div class="about-executive-carousel">
+                
+                <div class="about-executive-team-wrapper">
+
+                <button
+                    class="about-executive-arrow about-executive-arrow-previous"
+                    type="button"
+                    aria-label="Show previous executive"
+                    aria-controls="about-executive-carousel"
+                >
+                    <span aria-hidden="true">‹</span>
+                </button>
+
+                <div
+                    class="about-executive-team-cards"
+                    id="about-executive-team-cards"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Executive profiles"
+                >
+
+                <!-- Franklyn Archie -->
+                    <article
+                        class="about-executive-team-card"
+                        id="executive-franklyn-archie"
+                        aria-labelledby="executive-franklyn-archie-name"
+                    >
+                        <img
+                            src="{% static 'images/archie.png' %}"
+                            alt="Franklyn Archie"
+                            loading="lazy"
+                        >
+
+                        <div class="about-executive-team-card-content">
+                            <h3 id="executive-franklyn-archie-name">
+                                Franklyn Archie
+                            </h3>
+
+                            <p>Chief Executive Officer</p>
+                        </div>
+                    </article>
+
+                <!-- David Scantleberry -->
+                    <article
+                        class="about-executive-team-card"
+                        id="executive-david-scantleberry"
+                        aria-labelledby="executive-david-scantleberry-name"
+                    >
+                        <img
+                            src="{% static 'images/scantaberry.png' %}"
+                            alt="David Scantleberry"
+                            loading="lazy"
+                        >
+
+                        <div class="about-executive-team-card-content">
+                            <h3 id="executive-david-scantleberry-name">
+                                David Scantleberry
+                            </h3>
+
+                            <p>Chief Operating Officer</p>
+                        </div>
+                    </article>
+
+                <!-- Lenora Prince -->
+                    <article
+                        class="about-executive-team-card"
+                        id="executive-lenora-prince"
+                        aria-labelledby="executive-lenora-prince-name"
+                    >
+                        <img
+                            src="{% static 'images/lenora.png' %}"
+                            alt="Lenora Prince"
+                            loading="lazy"
+                        >
+
+                        <div class="about-executive-team-card-content">
+                            <h3 id="executive-lenora-prince-name">
+                                Lenora Prince
+                            </h3>
+
+                            <p>Chief Financial and Administrative Officer</p>
+                        </div>
+                    </article>
+
+                    <!-- Michael Baptiste -->
+                    <article
+                        class="about-executive-team-card"
+                        id="executive-michael-baptiste"
+                        aria-labelledby="executive-michael-baptiste-name"
+                    >
+                        <img
+                            src="{% static 'images/baptiste.png' %}"
+                            alt="Michael Baptiste"
+                            loading="lazy"
+                        >
+
+                        <div class="about-executive-team-card-content">
+                            <h3 id="executive-michael-baptiste-name">
+                                Michael Baptiste
+                            </h3>
+
+                            <p>Coordinator of Operations</p>
+                        </div>
+                    </article>
+
+                </div>
+
+                <button
+                    class="about-executive-arrow about-executive-arrow-next"
+                    type="button"
+                    aria-label="Show next executive"
+                    aria-controls="about-executive-team-cards"
+                >
+                    <span aria-hidden="true">›</span>
+                </button>
+
+            </div>
+
+            <!-- Carousel navigation dots -->
+            <div
+                class="about-executive-pagination"
+                role="group"
+                aria-label="Choose an executive profile" >
+                
+                <button
+                    class="about-executive-dot"
+                    type="button"
+                    aria-label="Show Franklyn Archie"
+                    aria-controls="about-executive-team-cards"
+                    data-target="executive-franklyn-archie"
+                ></button>
+
+                <button
+                    class="about-executive-dot"
+                    type="button"
+                    aria-label="Show David Scantleberry"
+                    aria-controls="about-executive-team-cards"
+                    data-target="executive-david-scantleberry"
+                ></button>
+
+                <button
+                    class="about-executive-dot"
+                    type="button"
+                    aria-label="Show Lenora Prince"
+                    aria-controls="about-executive-team-cards"
+                    data-target="executive-lenora-prince"
+                ></button>
+
+                <button
+                    class="about-executive-dot"
+                    type="button"
+                    aria-label="Show Michael Baptiste"
+                    aria-controls="about-executive-team-cards"
+                    data-target="executive-michael-baptiste">
+                </button>
+            </div>
+        </div>
+    </section>
+
+<!-- ========== WHAT MAKES US DIFFERENT SECTION ========== -->
+
+    <section class="about-different" title="different" aria-labelledby="about-different-title">
+        
+        <div class="about-different-container">
+            
+            <div class="about-different-content">
+                <p class="section-label">What Makes Us Different</p>
+
+                <h2 class="about-different-title"
+                    id="about-difference-title">
+
+                    More Than Security      
+                </h2>
+
+                <p>
+                    We go beyond traditional security services by
+                    combining professionalism, innovation and a
+                    people-first approach.
+                </p>
+
+                <a class="about-different-button" href="{% url 'website:services' %}">
+                    Our Services
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+
+            <!-- Features -->
+
+            <div class="about-different-grid">
+                
+                <article class="about-different-card">
+                    <img
+                        class="about-different-icon-image"
+                        src="{% static 'images/olive-check.svg' %}"
+                        alt=""
+                        aria-hidden="true"
+                    >
+                    <div>
+                        <h3>Armed Estate Constables</h3>
+                        <p>Our armed estate constables  trained and certified to provide high-level protection</p>
+                    </div>
+                </article>
+
+                <article class="about-different-card">
+                    <img
+                        class="about-different-icon-image"
+                        src="{% static 'images/olive-car.svg' %}"
+                        alt=""
+                        aria-hidden="true"
+                    >
+                    <div>
+                        <h3>Armed Response and Mobile Patrols</h3>
+                        <p>Our officers maintain constant vigilance, delivering visible deterrence and swift response</p>
+                    </div>
+                </article>
+
+                <article class="about-different-card">
+                    <img
+                        class="about-different-icon-image"
+                        src="{% static 'images/olive-magnifying.svg' %}"
+                        alt=""
+                        aria-hidden="true"
+                    >
+                    <div>
+                        <h3>Investigative & Background Check Services</h3>
+                        <p>Our investigative unit conducts professional background checks when required</p>
+                    </div>
+                </article>
+
+                <article class="about-different-card">
+                    <img
+                         class="about-different-icon-image"
+                        src="{% static 'images/olive-clipboard.svg' %}"
+                        alt=""
+                        aria-hidden="true"
+                    >
+                    <div>
+                        <h3>Consultancy & Risk Assessment Services</h3>
+                        <p>Our leadership team provides professional security consultancy, including vulnerability evaluations</p>
+                    </div>
+                </article>
+
+                <article class="about-different-card">
+                    <img
+                        class="about-different-icon-image"
+                        src="{% static 'images/olive-police.svg' %}"
+                        alt=""
+                        aria-hidden="true"
+                    >
+                  
+                    <div>
+                        <h3>Percepted Security Officers</h3>
+                        <p>PSSL offers disciplined and fully trained precepted officers</p>
+                    </div>
+                </article>
+
+                <article class="about-different-card">
+                    <img
+                        class="about-different-icon-image"
+                        src="{% static 'images/olive-users.svg' %}"
+                        alt=""
+                        aria-hidden="true"
+                    >
+                    <div>
+                        <h3>Personal Protection Services</h3>
+                        <p>PSSL provides trained personnel protection officers for executives and public figures</p>
+                    </div>
+                </article>
+            </div>
+        </div>
     </section>
 
 {% endblock %}
