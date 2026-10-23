@@ -11,21 +11,41 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
+import os
+from dotenv import load_dotenv
+import dj_database_url
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-^80+4#0k3_c_h-u$siihdkw4fh800c_!w1t1!y%k=db$0bkro_'
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get(
+    "DJANGO_DEBUG", "False"
+).lower() == "true"
 
-ALLOWED_HOSTS = []
+
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get(
+        "DJANGO_ALLOWED_HOSTS", ""
+    ).split(",")
+    if host.strip()
+]
+
+# Allow the temporary Render hostname
+
+RENDER_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
+
+if RENDER_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_HOSTNAME)
 
 
 # Application definition
@@ -42,6 +62,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -73,12 +94,35 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+
+# ==========================================
+# DATABASE CONFIGURATION
+# ==========================================
+
+if os.environ.get("DATABASE_URL"):
+
+    # Production PostgreSQL database
+    DATABASES = {
+        "default": dj_database_url.config(
+            conn_max_age=600,
+            conn_health_checks=True,
+        )
     }
-}
+
+else:
+
+    # Local development SQLite database
+    if not DEBUG:
+        raise RuntimeError(
+            "DATABASE_URL is required in production."
+        )
+
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 
 # Password validation
@@ -115,10 +159,54 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
-STATICFILES_DIRS = [BASE_DIR / "static", ]
+
+# ==========================================
+# STATIC FILES - PSSL WEBSITE
+# ==========================================
+
+STATIC_URL = "/static/"
+
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+
+# ==========================================
+# STATIC FILE STORAGE
+# ==========================================
+
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": (
+            "whitenoise.storage."
+            "CompressedManifestStaticFilesStorage"
+            if not DEBUG
+            else "django.contrib.staticfiles.storage.StaticFilesStorage"
+        ),
+    },
+}
+
+
+
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR /"media"
+
+
+# ==========================================
+# PRIVATE RESUME STORAGE LOCATION
+# ==========================================
+
+PRIVATE_RESUME_ROOT = Path(
+    os.environ.get(
+        "PRIVATE_RESUME_ROOT",
+        str(BASE_DIR / "private_resumes")
+    )
+)
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
@@ -128,3 +216,96 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+DEFAULT_FROM_EMAIL = "PSSL Website <noreply@example.com>"
+
+
+# =====================================
+# PSSL EMAIL RECIPIENTS
+# =====================================
+
+PSSL_CONTACT_EMAIL = os.environ.get(
+    "PSSL_CONTACT_EMAIL",
+    ""
+)
+
+PSSL_CAREERS_EMAIL = os.environ.get(
+    "PSSL_CAREERS_EMAIL",
+    ""
+)
+
+
+
+# ==========================================
+# PSSL WEBSITE - SECURITY SETTINGS
+# ==========================================
+
+# Production HTTPS and secure cookie settings
+
+SESSION_COOKIE_SECURE = not DEBUG
+
+CSRF_COOKIE_SECURE = not DEBUG
+
+SECURE_SSL_REDIRECT = not DEBUG
+
+# Prevent browsers from guessing content types
+SECURE_CONTENT_TYPE_NOSNIFF = True
+
+# Referrer policy
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+
+# Prevent the website from being displayed in frames
+X_FRAME_OPTIONS = "DENY"
+
+
+# ==========================================
+# HTTP STRICT TRANSPORT SECURITY (HSTS)
+# ==========================================
+
+if not DEBUG:
+
+    SECURE_HSTS_SECONDS = 3600
+
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+
+    SECURE_HSTS_PRELOAD = False
+
+else:
+
+    SECURE_HSTS_SECONDS = 0
+
+
+
+# ==========================================
+# PSSL WEBSITE - RATE LIMITING CACHE
+# ==========================================
+
+if DEBUG:
+
+    # Local development only
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+            "LOCATION": "pssl-development-ratelimit",
+        }
+    }
+
+else:
+
+    # Production requires a shared Redis cache
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.redis.RedisCache",
+            "LOCATION": os.environ["REDIS_URL"],
+        }
+    }
+
+# ==========================================
+# HTTPS PROXY CONFIGURATION
+# ==========================================
+
+if os.environ.get("RENDER") == "true":
+    SECURE_PROXY_SSL_HEADER = (
+        "HTTP_X_FORWARDED_PROTO",
+        "https",
+    )

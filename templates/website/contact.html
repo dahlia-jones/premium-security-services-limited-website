@@ -10,7 +10,7 @@
 
 <!-- ========== CONTACT US BANNER ========== -->
 
-    <section class="contact-hero-banner" aria-label="contact-hero-title">
+    <section class="contact-hero-banner" aria-labelledby="contact-hero-title">
         <div class="contact-img-overlay" aria-hidden="true"></div>
             
         <div class="contact-hero-content">
@@ -46,15 +46,79 @@
                 </p>
 
                 <h2 id="contact-enquiry-title">
-                    Lets Talk About <br>
+                    Let's Talk About <br>
                     Your Security
                 </h2>
 
+
+                <!-- ========== DJANGO FORM MESSAGES ========== -->
+
+                {% if messages %}
+
+                    {% for message in messages %}
+
+                        <div
+                            class="contact-django-message"
+                            role="status"
+                        >
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+                {% if form.errors %}
+
+                    <div class="contact-django-errors" role="alert">
+
+                        <p>
+                            Please correct the following errors:
+                        </p>
+
+                        <ul>
+                            {% for field in form %}
+                                {% for error in field.errors %}
+                                    <li>{{ field.label }}: {{ error }}</li>
+                                {% endfor %}
+                            {% endfor %}
+
+                            {% for error in form.non_field_errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+
+                    </div>
+
+                {% endif %}
+
                 <form
                     class="contact-enquiry-form"
-                    method="post">
+                    method="post"
+                    id="contact-enquiry-form"
+                    novalidate
+>
 
                     {% csrf_token %}
+
+                    <!-- Spam protection: leave this field empty -->
+
+                    <div class="website-honeypot" aria-hidden="true">
+
+                        <label for="contact-company-website">
+                            Company Website
+                        </label>
+
+                        <input
+                            type="text"
+                            id="contact-company-website"
+                            name="company_website"
+                            value=""
+                            tabindex="-1"
+                            autocomplete="off"
+                        >
+
+                    </div>
 
                     <div class="contact-form-field">
                         <label for="contact-full-name">
@@ -68,6 +132,7 @@
                             placeholder="Enter your full name"
                             autocomplete="name"
                             maxlength="150"
+                            value="{{ form.full_name.value|default_if_none:'' }}"
                             required
                         >
                     </div>
@@ -84,6 +149,7 @@
                             placeholder="Enter your email address"
                             autocomplete="email"
                             required
+                            value="{{ form.email.value|default_if_none:'' }}"
                         >
                     </div>
 
@@ -99,6 +165,7 @@
                             placeholder="Enter your phone number"
                             autocomplete="tel"
                             maxlength="30"
+                            value="{{ form.phone.value|default_if_none:'' }}"
                         >
                     </div>
 
@@ -112,36 +179,60 @@
                             name="service"
                             required>
 
-                            <option value="" disabled selected>
-                                Select a service
-                            </option>
-
-                            <option value="armed-estate-constables">
+                            <option
+                                value="armed-estate-constables"
+                                {% if form.service.value == "armed-estate-constables" %}selected{% endif %}
+                            >
                                 Armed Estate Constables
                             </option>
 
-                            <option value="unarmed-security-officers">
+                            <option value="unarmed-security-officers"
+                                value="unarmed-security-officers"
+                                {% if form.service.value == "unarmed-security-officers" %}selected{% endif %}
+                            >
                                 Unarmed Security Officers
                             </option>
 
-                            <option value="land-surveillance">
+                            <option value="land-surveillance"
+                                value="land-surveillance"
+                                {% if form.service.value == "land-surveillance" %}selected{% endif %}
+                            >
                                 Land Surveillance
                             </option>
 
-                            <option value="mobile-patrols">
+                            <option value="mobile-patrols"
+                                value="mobile-patrols"
+                                {% if form.service.value == "mobile-patrols" %}selected{% endif %}
+                            >
                                 Mobile Patrols
                             </option>
 
-                            <option value="risk-assessments">
+                            <option value="risk-assessments"
+                                value="risk-assessments"
+                                {% if form.service.value == "risk-assessments" %}selected{% endif %}
+                            >
                                 Risk Assessments
                             </option>
 
-                            <option value="rapid-response">
+                            <option value="rapid-response"
+                                value="rapid-response"
+                                {% if form.service.value == "rapid-response" %}selected{% endif %}
+                            >
                                 Rapid Response
                             </option>
 
-                            <option value="general-enquiry">
+                            <option value="general-enquiry"
+                                value="general-enquiry"
+                                {% if form.service.value == "general-enquiry" %}selected{% endif %}
+                            >
                                 General Enquiry
+                            </option>
+
+                             <option value="quotation"
+                                value="quotation"
+                                {% if form.service.value == "quotation" %}selected{% endif %}
+                            >
+                                Quotation
                             </option>
                         </select>
                     </div>
@@ -158,7 +249,7 @@
                             placeholder="How can we help you?"
                             maxlength="5000"
                             required
-                        ></textarea>
+                        >{{ form.message.value|default_if_none:'' }}</textarea>
                     </div>
 
                     <button
@@ -169,6 +260,13 @@
                         
                         <span aria-hidden="true">→</span>
                     </button>
+
+                    <p
+                        id="contact-form-status"
+                        class="contact-form-status"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
                 </form>
             </div>
         </div>   
@@ -180,8 +278,8 @@
         <div class="contact-us-cards" id="contact-cards-title" aria-label="contact-cards-title">
             <div class="contact-info-container">
                 <!-- vist us -->
-                <div class="contact-icon-card" aria-hidden="true">
-                    <div class="conatact-us-icon">
+                <div class="contact-icon-card">
+                    <div class="contact-us-icon">
                         <img
                             class="contact-svg-icon"
                             src="{% static 'images/contact-location.svg' %}"
@@ -198,7 +296,7 @@
                 </div>
 
                 <!-- email us -->
-                <div class="contact-icon-card" aria-hidden="true">
+                <div class="contact-icon-card">
                     <div class="contact-us-icon">
                         <img
                             class="contact-svg-icon"
@@ -216,7 +314,7 @@
                 </div>
 
                 <!-- quote from us -->
-                <div class="contact-icon-card" aria-hidden="true">
+                <div class="contact-icon-card">
                     <div class="contact-us-icon">
                         <img
                             class="contact-svg-icon"
@@ -243,7 +341,7 @@
 <!-- =========== FREQUENTLY ASKED QUESTIONS ========== -->
 
     <section class="contact-faq" aria-labelledby="contact-faq-title">
-        <div class="home-faq-container">
+        <div class="contact-faq-container">
             
             <div class="contact-faq-heading">
                 <p class="section-label">FAQ</p>
@@ -353,7 +451,7 @@
 
 
 <!-- ============== OFFICE LOCATION AND MAP ============== -->
-    <section class="contact-location" id="contact-location-title" aria-labelledby="contact-location-title">
+    <section class="contact-location" id="contact-location" aria-labelledby="contact-location-title">
         <div class="contact-location-container">
 
             <!-- Office details -->

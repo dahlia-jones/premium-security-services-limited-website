@@ -1,19 +1,41 @@
 # The important security rule is that submitted résumés and secret 
 # environment variables must never be uploaded to GitHub.
 
-# Virtual environment
-.venv/
+# =====================================
+# PSSL WEBSITE - GIT IGNORE
+# =====================================
 
-# Python
+# Python virtual environments
+.venv/
+.pssl-env/
+.website/
+
+# Python temporary files
 __pycache__/
 *.py[cod]
+.pytest_cache/
 
-# Django
+# Django local database
 db.sqlite3
-media/resumes/
+db.sqlite3-*
 
-# Environment variables and secrets
+# Environment variables and credentials
 .env
+.env.*
+!.env.example
+
+# Private applicant documents
+/private_resumes/
+/media/resumes/
+
+# Backups
+/backups/
+
+# Collected production static files
+/staticfiles/
+
+# Local logs
+*.log
 
 # macOS
 .DS_Store

@@ -1,0 +1,462 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block body_class %} blogpage {% endblock %}
+
+{% block content %}
+
+
+
+<!-- ========= BLOG PAGE HERO BANNER ========== -->
+ <section
+        class="blog-hero-banner"
+        aria-labelledby="blog-hero-title"
+    >
+        <div class="blog-hero-overlay">
+            <div class="blog-hero-content">
+
+                <p class="section-label">Our Insights</p>
+
+                <h1 id="blog-hero-title">
+                    Latest News &<br>
+                    Insights
+                </h1>
+
+                <p class="blog-hero-description">
+                    Discover company news, special events,
+                    industry insights and the latest
+                    updates from Premium Security Services Ltd.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+<!-- ========== BLOG MAIN CONTENT ========== -->
+
+    <section class="blog-main-section" aria-label="PSSL News and Insights">
+
+        <div class="blog-main-container">
+
+            <!-- ========== MAIN ARTICLE ========== -->
+
+            <main class="blog-article">
+
+                <!-- ARTICLE HEADER -->
+
+                <div class="blog-article-header">
+
+                    <div class="blog-article-meta">
+                        <span class="blog-article-category">
+                            Company News
+                        </span>
+
+                        <span class="blog-meta-divider">|</span>
+
+                        <time datetime="2026">
+                            2026
+                        </time>
+                    </div>
+
+                    <h2 class="blog-article-title">
+                        PSSL Commemorates Its 24th Anniversary
+                        with a Special Church Service
+                    </h2>
+
+                    <p class="blog-article-subtitle">
+                        A celebration of service, dedication,
+                        gratitude and the people who continue
+                        to shape our company's journey.
+                    </p>
+
+                </div>
+
+
+            <!-- FEATURED ARTICLE IMAGE -->
+
+            <figure class="blog-article-featured-image">
+
+                <img
+                    src="{% static 'images/blog/pssl-anniversary-church.jpg' %}"
+                    alt="PSSL's 24th Anniversary Church Service"
+                    loading="lazy"
+                >
+
+                <figcaption>
+                    Premium Security Services Ltd.
+                    24th Anniversary Church Service.
+                </figcaption>
+
+            </figure>
+
+
+            <!-- ARTICLE CONTENT -->
+
+            <div class="blog-article-content">
+
+                <p>
+                    Premium Security Services Ltd. (PSSL)
+                    commemorated its 24th anniversary
+                    with a special church service,
+                    bringing together members of the
+                    PSSL family in a spirit of
+                    thanksgiving, reflection and unity.
+                </p>
+
+                <p>
+                    The occasion provided an opportunity
+                    to reflect on the company's journey,
+                    recognise the contributions of those
+                    who have supported its growth and
+                    reaffirm its commitment to delivering
+                    professional security services
+                    throughout Trinidad and Tobago.
+                </p>
+
+
+                <!-- ARTICLE SUBHEADING -->
+
+                <h3>
+                    Celebrating 24 Years of Service
+                    and Commitment
+                </h3>
+
+                <p>
+                    Over the years, PSSL has continued
+                    to build its reputation through
+                    professionalism, discipline,
+                    integrity and a commitment to
+                    serving its clients and communities.
+                </p>
+
+                <p>
+                    The anniversary church service
+                    highlighted the importance of
+                    gratitude, unity and the shared
+                    responsibility of every member
+                    of the organisation in upholding
+                    the company's values.
+                </p>
+
+
+                <!-- ANNIVERSARY THEME -->
+
+                <div class="blog-article-highlight">
+
+                    <span class="blog-highlight-label">
+                        Anniversary Theme
+                    </span>
+
+                    <blockquote>
+                        "Called to Serve — Chosen to Protect"
+                    </blockquote>
+
+                </div>
+
+
+                <h3>
+                    Honouring Our People and Our Purpose
+                </h3>
+
+                <p>
+                    Central to the celebration was
+                    recognition of the people whose
+                    hard work, dedication and
+                    commitment contribute to PSSL's
+                    continued development.
+                </p>
+
+                <p>
+                    From security personnel serving
+                    across various locations to the
+                    administrative and management
+                    teams supporting daily operations,
+                    each individual plays an important
+                    role in advancing the company's
+                    mission.
+                </p>
+
+
+                <h3>
+                    Looking Towards the Future
+                </h3>
+
+                <p>
+                    As PSSL marks this milestone,
+                    the company remains committed to
+                    strengthening its operations,
+                    investing in its people and
+                    maintaining the standards of
+                    service expected by its clients.
+                </p>
+
+                <p>
+                    Guided by its motto,
+                    <strong>
+                        "Excellence through Performance",
+                    </strong>
+                    PSSL looks forward to continuing
+                    its contribution to the safety
+                    and security of communities
+                    throughout Trinidad and Tobago.
+                </p>
+
+            </div>
+
+
+            <!-- ARTICLE SHARE SECTION -->
+
+            <div class="blog-article-share">
+
+                <span>Share this article:</span>
+
+                <div class="blog-share-links">
+
+                    <a
+                        href="#"
+                        class="blog-share-link"
+                        data-share="facebook"
+                        aria-label="Share on Facebook"
+                    >
+                        <i class="fa-brands fa-facebook-f"
+                           aria-hidden="true"></i>
+                    </a>
+
+                    <a
+                        href="#"
+                        class="blog-share-link"
+                        data-share="instagram"
+                        aria-label="Share on Instagram"
+                    >
+                        <i class="fa-brands fa-instagram-in"
+                           aria-hidden="true"></i>
+                    </a>
+
+                    <button
+                        type="button"
+                        class="blog-share-link blog-copy-link"
+                        aria-label="Copy article link"
+                    >
+                        <i class="fa-solid fa-link"
+                           aria-hidden="true"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </main>
+
+
+        <!-- ========== BLOG SIDEBAR ========== -->
+
+        <aside class="blog-sidebar" aria-label="Blog Navigation">
+
+
+            <!-- SEARCH ARTICLES -->
+
+            <div class="blog-sidebar-search">
+
+                <form
+                    class="blog-search-form"
+                    role="search"
+                >
+
+                    <label
+                        for="blog-search-input"
+                        class="visually-hidden"
+                    >
+                        Search articles
+                    </label>
+
+                    <input
+                        type="search"
+                        id="blog-search-input"
+                        name="q"
+                        placeholder="Search articles..."
+                    >
+
+                    <button
+                        type="submit"
+                        aria-label="Search articles"
+                    >
+                        <i class="fa-solid fa-magnifying-glass"
+                           aria-hidden="true"></i>
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- NEWS CATEGORIES -->
+
+            <div class="blog-sidebar-card blog-categories">
+
+                <h3>Categories</h3>
+
+                <nav aria-label="News Categories">
+
+                    <ul class="blog-category-list">
+
+                        <li>
+                            <a href="#" data-category="all">
+                                <span>All Posts</span>
+                                <i class="fa-solid fa-chevron-right"
+                                   aria-hidden="true"></i>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#" data-category="company">
+                                <span>Company News</span>
+                                <i class="fa-solid fa-chevron-right"
+                                   aria-hidden="true"></i>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#" data-category="events">
+                                <span>Events &amp; Celebrations</span>
+                                <i class="fa-solid fa-chevron-right"
+                                   aria-hidden="true"></i>
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </nav>
+
+            </div>
+
+
+            <!-- RECENT POSTS -->
+
+            <div class="blog-sidebar-card blog-recent-posts">
+
+                <h3>Recent Posts</h3>
+
+                <div class="blog-recent-posts-list">
+
+                    <!-- ANNIVERSARY NEWS -->
+
+                    <article class="blog-recent-post">
+
+                        <a href="#"
+                           class="blog-recent-post-image">
+
+                            <img
+                                src="{% static 'images/blog/pssl-anniversary-church.jpg' %}"
+                                alt="PSSL Anniversary Church Service"
+                                loading="lazy"
+                            >
+
+                        </a>
+
+                        <div class="blog-recent-post-content">
+
+                            <span class="blog-recent-post-category">
+                                Company News
+                            </span>
+
+                            <h4>
+                                <a href="#">
+                                    PSSL Celebrates Its
+                                    24th Anniversary
+                                </a>
+                            </h4>
+
+                            <span class="blog-recent-post-date">
+                                2026
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <!-- UPCOMING NEWS -->
+
+            <div class="blog-sidebar-card blog-upcoming-news">
+
+                <span class="blog-sidebar-eyebrow">
+                    Coming Soon
+                </span>
+
+                <h3>Upcoming News</h3>
+
+                <div class="blog-upcoming-item">
+
+                    <div class="blog-upcoming-icon">
+                        <i class="fa-regular fa-calendar"
+                           aria-hidden="true"></i>
+                    </div>
+
+                    <div class="blog-upcoming-content">
+
+                        <h4>
+                            PSSL Christmas Celebration
+                        </h4>
+
+                        <p>
+                            More details on our upcoming
+                            Christmas event will be
+                            shared soon.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT US CARD -->
+
+            <div class="blog-sidebar-card blog-contact-card">
+
+                <div class="blog-contact-icon">
+                    <img
+                        class="home-svg-icon-image"
+                        src="{% static 'images/olive-check.svg' %}"
+                        alt=""
+                    >
+                </div>
+
+                <h3>
+                    Need a Security Solution?
+                </h3>
+
+                <p>
+                    Let our experienced team help
+                    you find a security solution
+                    suited to your needs.
+                </p>
+
+                <a
+                    href="{% url 'website:contact' %}"
+                    class="blog-contact-button"
+                >
+                    Contact Us
+
+                    <i class="fa-solid fa-arrow-right"
+                       aria-hidden="true"></i>
+                </a>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+
+
+
+{% endblock %}

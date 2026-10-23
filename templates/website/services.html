@@ -11,8 +11,8 @@
 <!-- ========== SERVICES HERO BANNER ========== -->
     <section class="services-hero-banner" id="services-banner" aria-labelledby="services-title">
 
-        <div class="services-img-overlay"></div>
-            <div cla="services-hero-content">
+        <div class="services-img-overlay" aria-hidden="true"></div>
+            <div class="services-hero-content">
                 <p class="section-label">
                     Our Services
                 </p>
@@ -36,7 +36,7 @@
                         <div class="hero-highlight-icon" aria-hidden="true">
                             <img
                                 class="trust-icon-image"
-                                src="{% static 'images/shield_checkmark.svg' %}"
+                                src="{% static 'images/services-user.svg' %}"
                                 alt=""
                             >
                         </div> 
@@ -50,7 +50,7 @@
                         <div class="hero-highlight-icon" aria-hidden="true">
                             <img
                                 class="trust-icon-image"
-                                src="{% static 'images/shield_checkmark.svg' %}"
+                                src="{% static 'images/services-clipboard.svg' %}"
                                 alt=""
                             >
                         </div> 
@@ -64,7 +64,7 @@
                         <div class="hero-highlight-icon" aria-hidden="true">
                             <img
                                 class="trust-icon-image"
-                                src="{% static 'images/shield_checkmark.svg' %}"
+                                src="{% static 'images/map.svg' %}"
                                 alt=""
                             >
                         </div> 
@@ -75,6 +75,95 @@
                     </div>
                 </div>
             </div>
+    </section>
+
+    <!-- ========== STATISTICS STRIP ========== -->
+    <section class="statistic-strip" aria-label="pssl-service-statistics">
+        <div class="statistics-container">
+            <!-- Years of Service -->
+            <div class="service-statistics">
+                <div class="service-stat-icon" aria-hidden="true">
+                    <img
+                        class="trust-icon-image"
+                        src="{% static 'images/services-building.svg' %}"
+                        alt=""
+                    >
+                </div>
+
+                <div class="service-stat-content">
+                    <span class="service-stat-number">
+                        22+
+                    </span>
+
+                    <p>
+                        Years of Service
+                    </p>
+                </div>
+            </div>
+
+            <!-- Trainned Professionals -->
+            <div class="service-statistics">
+                <div class="service-stat-icon" aria-hidden="true">
+                    <img
+                        class="trust-icon-image"
+                        src="{% static 'images/services-user.svg' %}"
+                        alt=""
+                    >
+                </div>
+
+                <div class="service-stat-content">
+                    <span class="service-stat-number">
+                        250+
+                    </span>
+
+                    <p>
+                        Trained Professionals
+                    </p>
+                </div>
+            </div>
+
+            <!-- Nation Wide -->
+            <div class="service-statistics">
+                <div class="service-stat-icon" aria-hidden="true">
+                    <img
+                        class="trust-icon-image"
+                        src="{% static 'images/map.svg' %}"
+                        alt=""
+                    >
+                </div>
+
+                <div class="service-stat-content">
+                    <span class="service-stat-number">
+                        Nationwide
+                    </span>
+
+                    <p>
+                        Coverage Accross Trinidad &amp; Tobago
+                    </p>
+                </div>
+            </div>
+
+            <!-- 24/7 Support -->
+            <div class="service-statistics">
+                <div class="service-stat-icon" aria-hidden="true">
+                    <img
+                        class="trust-icon-image"
+                        src="{% static 'images/shield_checkmark.svg' %}"
+                        alt=""
+                    >
+                </div>
+
+                <div class="service-stat-content">
+                    <span class="service-stat-number">
+                        24/7 Support
+                    </span>
+
+                    <p>
+                        Support nd Rapid Response
+                    </p>
+                </div>
+            </div>
+        </div>
     </section>
 
 
@@ -125,7 +214,7 @@
                             <div class="service-card-icon" aria-hidden="true">
                                 <img
                                     class="trust-icon-image"
-                                    src="{% static 'images/shield_checkmark.svg' %}"
+                                    src="{% static 'images/services-officer.svg' %}"
                                     alt=""
                                 >
                             </div>
@@ -163,7 +252,7 @@
                             <div class="service-card-icon" aria-hidden="true">
                                 <img
                                     class="trust-icon-image"
-                                    src="{% static 'images/shield_checkmark.svg' %}"
+                                    src="{% static 'images/services-user.svg' %}"
                                     alt=""
                                 >
                             </div>
@@ -199,7 +288,7 @@
                             <div class="service-card-icon" aria-hidden="true">
                                 <img
                                     class="trust-icon-image"
-                                    src="{% static 'images/shield_checkmark.svg' %}"
+                                    src="{% static 'images/services-fast.svg' %}"
                                     alt=""
                                 >
                             </div>
@@ -235,7 +324,7 @@
                             <div class="service-card-icon" aria-hidden="true">
                                 <img
                                     class="trust-icon-image"
-                                    src="{% static 'images/shield_checkmark.svg' %}"
+                                    src="{% static 'images/services-car.svg' %}"
                                     alt=""
                                 >
                             </div>
@@ -259,7 +348,7 @@
 
                         <div class="service-card-image">
                             <img
-                                src="{% static 'images/admin-staff.png' %}"
+                                src="{% static 'images/services-investigation.png' %}"
                                 alt="Background check and investigative security services"
                             >
                         </div>
@@ -269,7 +358,7 @@
                             <div class="service-card-icon" aria-hidden="true">
                                 <img
                                     class="trust-icon-image"
-                                    src="{% static 'images/shield_checkmark.svg' %}"
+                                    src="{% static 'images/services-search.svg' %}"
                                     alt=""
                                 >
                             </div>
@@ -341,13 +430,13 @@
                             <div class="service-card-icon" aria-hidden="true">
                                 <img
                                     class="trust-icon-image"
-                                    src="{% static 'images/shield_checkmark.svg' %}"
+                                    src="{% static 'images/services-camera.svg' %}"
                                     alt=""
                                 >
                             </div>
 
                             <h3>
-                                Land Surveillance Security Services
+                                Monitoring and Response Services
                             </h3>
 
                             <p>
@@ -377,7 +466,7 @@
                             <div class="service-card-icon" aria-hidden="true">
                                 <img
                                     class="trust-icon-image"
-                                    src="{% static 'images/shield_checkmark.svg' %}"
+                                    src="{% static 'images/services-clipboard.svg' %}"
                                     alt=""
                                 >
                             </div>
@@ -398,102 +487,12 @@
         </div>
     </section>
 
-<!-- ========== STATISTICS STRIP ========== -->
-    <section class="statistic-strip" aria-label="pssl-service-statistics">
-        <div class="statistics-container">
-            <!-- Years of Service -->
-            <div class="service-statistics">
-                <div class="service-stat-icon" aria-hidden="true">
-                    <img
-                        class="trust-icon-image"
-                        src="{% static 'images/shield_checkmark.svg' %}"
-                        alt=""
-                    >
-                </div>
-
-                <div class="service-stat-content">
-                    <span class="service-stat-number">
-                        22+
-                    </span>
-
-                    <p>
-                        Years of Service
-                    </p>
-                </div>
-            </div>
-
-            <!-- Trainned Professionals -->
-            <div class="service-statistics">
-                <div class="service-stat-icon" aria-hidden="true">
-                    <img
-                        class="trust-icon-image"
-                        src="{% static 'images/shield_checkmark.svg' %}"
-                        alt=""
-                    >
-                </div>
-
-                <div class="service-stat-content">
-                    <span class="service-stat-number">
-                        250+
-                    </span>
-
-                    <p>
-                        Trained Professionals
-                    </p>
-                </div>
-            </div>
-
-            <!-- Nation Wide -->
-            <div class="service-statistics">
-                <div class="service-stat-icon" aria-hidden="true">
-                    <img
-                        class="trust-icon-image"
-                        src="{% static 'images/shield_checkmark.svg' %}"
-                        alt=""
-                    >
-                </div>
-
-                <div class="service-stat-content">
-                    <span class="service-stat-number">
-                        Nationwide
-                    </span>
-
-                    <p>
-                        Coverage Accross Trinidad &amp; Tobago
-                    </p>
-                </div>
-            </div>
-
-            <!-- 24/7 Support -->
-            <div class="service-statistics">
-                <div class="service-stat-icon" aria-hidden="true">
-                    <img
-                        class="trust-icon-image"
-                        src="{% static 'images/shield_checkmark.svg' %}"
-                        alt=""
-                    >
-                </div>
-
-                <div class="service-stat-content">
-                    <span class="service-stat-number">
-                        24/7 Support
-                    </span>
-
-                    <p>
-                        Support nd Rapid Response
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
 <!-- ========== OUR PROCESS ========== -->   
  
     <section class="our-process" aria-label="pssl-process">
 
         <!-- Dark overlay over background image -->
-        <div class="services-process-overlay"></div>
+        <div class="services-process-overlay" aria-hidden="true"></div>
         
         <div class="services-process-container">
 
@@ -527,7 +526,7 @@
                     <div class="process-step-icon" aria-hidden="true">
                         <img
                             class="trust-icon-image"
-                            src="{% static 'images/shield_checkmark.svg' %}"
+                            src="{% static 'images/services-consult.svg' %}"
                             alt=""
                         >   
                     </div>
@@ -555,7 +554,7 @@
                     <div class="process-step-icon" aria-hidden="true">
                         <img
                             class="trust-icon-image"
-                            src="{% static 'images/shield_checkmark.svg' %}"
+                            src="{% static 'images/services-plan.svg' %}"
                             alt=""
                         >   
                     </div>
@@ -583,7 +582,7 @@
                     <div class="process-step-icon" aria-hidden="true">
                         <img
                             class="trust-icon-image"
-                            src="{% static 'images/shield_checkmark.svg' %}"
+                            src="{% static 'images/services-user.svg' %}"
                             alt=""
                         >   
                     </div>
@@ -710,7 +709,7 @@
                     <div class="industry-icon" aria-hidden="true">
                         <img
                             class="trust-icon-image"
-                            src="{% static 'images/shield_government.svg' %}"
+                            src="{% static 'images/services-government.svg' %}"
                             alt=""
                         >
                     </div>

@@ -9,21 +9,21 @@
 <!-- ========= INTRODUCTION ========= -->
 <section class="home-hero" aria-labelledby="hero-title">
     <div class="hero-content">
-        <p class="hero-eyebrow">Nations Trusted Security Provider</p>
+        <p class="hero-eyebrow">A Trusted Security Provider</p>
 
         <h1 id="hero-title">Premium Security Services Ltd.</h1>
 
         <p class="hero-description">
             Committed To Protection <br>
-            Driven By Excellence
+            Driven By Excellence Through Performance
         </p>
 
         <div class="hero-actions">
-            <a class="button button-light" href="{% url 'website:services' %}">
+            <a class="banner-button" href="{% url 'website:services' %}">
                 Explore Our Services <span aria-hidden="true">→</span>
             </a>
 
-            <a class="button button-light" href="{% url 'website:contact' %}">
+            <a class="banner-button" href="{% url 'website:contact' %}">
                 Contact Us <span aria-hidden="true">→</span>
             </a>
         </div>
@@ -68,7 +68,7 @@
         <div class="trust-icon" aria-hidden="true">
             <img 
                 class="trust-icon-image"
-                src="{% static 'images/trinidadandtoabgo_map.svg' %}"
+                src="{% static 'images/trinidadandtobago_map.svg' %}"
                 atl=""
             >
         </div>
@@ -83,20 +83,21 @@
 <section class="home-about" aria-labelledby="home-about-title">
     <div class="home-about-container">
         <div class="home-about-content">
-            <p class="section-label">Who are we? ⎯⎯⎯⎯ </p>
+            <p class="section-label">Who are we?</p>
 
             <h2 class="home-about-title">
-                People. Protection. <br>
-                Peace of Mind.
+                A Security Firm <br> Called to Serve <br>
+                Chosen to Protect
             </h2>
 
             <p class="home-about-description">
-                For 22 years, Premium Security Services Limited has provided
-                dependable security services across Trinidad and Tobago. <br>
+                For 22 years, Premium Security Services Ltd. has provided
+                exemplary security services across Trinidad and Tobago. <br>
                 <br>
-                PSSL offers disciplined, well-trained officers and reliable 
-                protection solutions for businesses and organisations.
-            </p>
+                Our reputation is built on a commitment to excellence, 
+                supported by highly trained security personnel, 
+                organisational precision, and an unwavering dedication to 
+                professionalism, integrity and service.
 
             <div class="home-svg-icon">
 
@@ -138,13 +139,12 @@
             >
 
             <div class="home-about-image-label">
-
                 <a class="home-about-button" href="{% url 'website:about' %}"> 
                 Discover Our Story
-                <span aria-hidden="true"></span>
-               </a>
-               
+                <span aria-hidden="true">→</span>
+                </a>
             </div>
+
         </div>
     </div>
 </section>
@@ -154,40 +154,53 @@
     <div class="home-services-container">
 
         <div class="home-services-content">
-            <p class="section-label"> Our Services ⎯⎯⎯⎯ </p>
+            <p class="section-label">Our Services</p>
 
-            <h2 class="home-services-title" id="home-services-title">
-                Corporate and Institutional Security
+            <h2 
+                class="home-services-title" id="home-services-title">
+                Corporate, Commercial and Residential Security
             </h2>
             
             <p>
-                Reliable protection for offices, government buildings, commercial centers, 
-                and public facilities. Our trained officers ensure a secure environment 
-                for staff, clients, and visitors.
+                Premium Security Services Ltd. delivers comprehensive security solutions 
+                tailored to the needs of corporate, commercial, government, and residential 
+                clients. <br>
+                
+                Our well-trained security personnel provide professional guarding, access 
+                control, surveillance, and on-site protection to safeguard the clients, their premises
+                and valuable assets, ensuring a safe and secure environment.
             </p>
 
-            <a class="home-services-button" href="{% url 'website:services' %}">
+            <a
+                class="home-services-button"
+                href="{% url 'website:services' %}"
+            >
                 Discover Our Services
-                <span aria-hidden="true"></span>
+                <span aria-hidden="true">→</span>
             </a>
+
         </div>
+        
         <div class="home-services-cards">
             <article class="services-card">
                 <img 
+                class="mobile-patrol"
                 src="{% static 'images/officers_infront_building.png' %}"
                 alt="PSSL officers infront headoffice ">
-
+            
                 <div class="services-card-content">
-                    <h3> Comprehensive Protection Services</h3>
+                    
+                    <h3>  Protective Services</h3>
                     <p>
-                        PSSL offers full-spectrum security coverage designed 
-                        to prevent, manage, and respond to threats 
-                        before they escalate.
+                        Professional security services designed to protect people, 
+                        property, and business operations. Our security personnel 
+                        provide on-site guarding, access control, and continuous 
+                        monitoring to maintain a safe and secure environment.
                     </p>
-
-                    <a href="{% url 'website:services' %}">
+                    <a 
+                        href="{% url 'website:services' %}">
                         Learn More <span aria-hidden="true"></span>
-                    </a>
+                    </a>     
                 </div>
             </article>
 
@@ -200,8 +213,10 @@
                     <h3>Advanced Protection and Mobile Response</h3>
 
                     <p>
-                        PSSL offers armed response units, mobile patrols, 
-                        personal protection services, and land surveillance 
+                        Mobile security patrols, 
+                        and armed response capabilities designed to address security 
+                        threats, safeguard valuable assets, and provide timely 
+                        assistance when required.
                     </p>
 
                     <a href="{% url 'website:services' %}">
@@ -212,17 +227,17 @@
 
             <article class="services-card">
                 <img
-                    src="{% static 'images/officer_with_laptop.png' %}"
+                    src="{% static 'images/officer-at-desk.png' %}"
                     alt="officer in office with laptop"
                 >
                 <div class="services-card-content">
                     <h3>Investigative, Courier & Consultancy Services</h3>
 
                     <p>
-                        PSSL supports organisations with specialised services 
-                        including investigative assignments, confidential background 
-                        checks, secure courier operations, and comprehensive risk and 
-                        vulnerability assessments
+                        Professional investigative services, background screening, 
+                        secure courier solutions, and security risk assessments to 
+                        support informed decision-making, protect sensitive information, 
+                        and strengthen organisational security.
                     </p>
 
                     <a href="{% url 'website:services' %}">
@@ -244,9 +259,10 @@
     <div class="home-faq-container">
 
         <div class="home-faq-content">
-            <p class="section-label">Frequently Asked Questions ⎯⎯⎯⎯ </p>
+            <p class="section-label">Frequently Asked Questions</p>
             
-            <h2 id="home-faq-title">
+            <h2 
+                class="home-faq-title" id="home-faq-title">
                 How Can <br>
                 We Help?
             </h2>
@@ -256,7 +272,7 @@
             </p>
 
             <a class="home-faq-button" href="{% url 'website:contact' %}">
-                Contact Us <span aria-hidden="true"></span>
+                Contact Us <span aria-hidden="true">→</span>
             </a>
         </div>
 
@@ -268,9 +284,9 @@
                 </summary>
                 <div class="home-faq-answer">
                     <p>
-                        All PSSL officers undergo a rigorous induction programme 
-                        that includes customer service, legal procedures, 
-                        firearm and ammunition protocols, emergency drills, conflict 
+                        PSSL officers undergo training tailored to their respective roles and responsibilites. 
+                        Training includes customer service, legal procedures, 
+                        firearm and ammunition handling, emergency drills, conflict 
                         management, first aid, access control, leadership training, and
                         communication procedures.
                     </p>
@@ -284,9 +300,9 @@
                 </summary>
                 <div class="home-faq-answer">
                     <p>
-                        Applicants can submit their résumé and cover letter on 
+                        Applicants can submit their résumé and cover letter PSSL 
                         our website. Candidates must meet the recruitment 
-                        requirements listed in our policy.
+                        requirements listed below. 
                     </p>
                 </div>
             </details>
@@ -299,27 +315,14 @@
                 <div class="home-faq-answer">
                     <p>To be eligible for employment, applicants must: </p>
                     <ul>
-                        <li>Be a national of Trinidad  &amp; Tobago (ages 20–45)</li>
-                        <li>Possess valid ID (National ID, Driver’s Permit, or Birth Certificate)</li>
-                        <li>Be in good mental and physical health, supported by a medical certificate</li>
-                        <li>Have at least 3 CXC passes or relevant experience</li>
-                        <li>Hold a clean Police Certificate of Character</li>
-                        <li>Have valid Precept and FUEC (for armed positions)</li>
+                        <li>Be a national of Trinidad  &amp; Tobago (ages 18–65)</li>
+                        <li>Possess valid ID (National ID, Driver’s Permit, or Passport)</li>
+                        <li>Fitness evidenced by a medical certificate</li>
+                        <li>Qualifications relevant to the position advertised/sought</li>
+                        <li>Must possess a valid Police Certificate of Character</li>
+                        <li>Previous holder of a Precept and FUEC (for armed positions)</li>
+                        <li>Must possess a BIR Number, NIS Number and an Active Bank Account</li>
                     </ul>
-                </div>
-            </details>
-
-            <details class="home-faq-item">
-                <summary>
-                    <span>Does PSSL Require Drug Testing?</span>
-                    <span class="home-faq-icon" aria-hidden="true"></span>
-                </summary>
-                <div class="home-faq-answer">
-                    <p>
-                        All applicants must pass a pre-employment drug and
-                        alcohol screening. Random testing is also conducted 
-                        for active officers, in accordance with company policy.
-                    </p>
                 </div>
             </details>
 
@@ -330,9 +333,8 @@
                 </summary>
                 <div class="home-faq-answer">
                     <p>
-                        PSSL maintains a zonal structure with teams 
-                        operating across Trinidad and Tobago to ensure 
-                        rapid supervision, deployment, and response.
+                        PSSL operates throughout Trinidad and Tobago to ensure 
+                        consistent supervision, deployment, and response.
                     </p>
                 </div>
             </details>

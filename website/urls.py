@@ -1,3 +1,4 @@
+
 from django.urls import path
 
 from . import views
@@ -6,12 +7,35 @@ from . import views
 app_name = "website"
 
 urlpatterns = [
+
+    # Home
     path("", views.home, name="home"),
+
+    # About Us
     path("about/", views.about, name="about"),
-    path("our_story/", views.our_story, name="our_story"),
-    path("mission_and_vision/", views.our_story, name="mission_and_vision"),
-    path("executive_team/", views.our_story, name="executive_team"),
+    
+    path(
+        "executive_team/",
+        views.executive_team,
+        name="executive_team"
+    ),
+
+    # Services
     path("services/", views.services, name="services"),
+
+    # Careers
     path("careers/", views.careers, name="careers"),
+
+    #News
+    path("blog/", views.blog, name="blog"),
+
+    # Contact Us
     path("contact/", views.contact, name="contact"),
-    path("privacy/", views.privacy, name="privacy"),] 
+
+    # Privacy Notice
+    path("privacy/", views.privacy, name="privacy"),
+
+    #Search Bar 
+    path("search/", views.search, name="search"),
+
+]
