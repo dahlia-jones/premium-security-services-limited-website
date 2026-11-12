@@ -1,0 +1,139 @@
+<!-- =========================================
+         SHARED WEBSITE HEADER
+    ========================================= -->
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+
+            <!-- ========== COMPANY LOGO ========== -->
+
+            <a
+                href="/"
+                class="company-logo"
+                aria-label="Premium Security Services Ltd. homepage"
+            >
+
+                <img
+                    src="/images/pssl-transparent-logo.png"
+                    alt="Premium Security Services Ltd. Logo"
+                >
+
+                <span class="company-name">
+                    Premium Security<br>
+                    Services Ltd.
+                </span>
+
+                <span class="company-location">
+                    Trinidad and Tobago
+                </span>
+
+            </a>
+
+
+            <!-- ========== MOBILE MENU BUTTON ========== -->
+
+            <button
+                class="mobile-menu-button"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="main-navigation"
+            >
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+
+            <!-- ========== MAIN NAVIGATION ========== -->
+            <%- include('navigation') %>
+
+
+            <!-- =========================================
+                 HEADER SEARCH
+            ========================================= -->
+
+            <div class="header-search">
+
+
+                <!-- CIRCULAR MAGNIFYING GLASS -->
+
+                <button
+                    type="button"
+                    class="search-button"
+                    aria-label="Open search"
+                    aria-expanded="false"
+                    aria-controls="header-search-form"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+
+                        <circle
+                            cx="11"
+                            cy="11"
+                            r="7"
+                        ></circle>
+
+                        <path
+                            d="M20 20l-4-4"
+                        ></path>
+
+                    </svg>
+
+                </button>
+
+
+                <!-- COLLAPSIBLE SEARCH FORM -->
+
+                <form
+                    id="header-search-form"
+                    class="search-form"
+                    action="/search"
+                    method="GET"
+                    role="search"
+                    hidden
+                >
+
+                    <label
+                        for="header-search-input"
+                        class="visually-hidden"
+                    >
+                        Search PSSL website
+                    </label>
+
+
+                    <input
+                        type="search"
+                        id="header-search-input"
+                        name="q"
+                        placeholder="Search PSSL website..."
+                        autocomplete="off"
+                        required
+                    >
+
+
+                    <button
+                        type="submit"
+                        aria-label="Submit search"
+                    >
+                        Search
+                    </button>
+
+                </form>
+
+            </div>
+            <!-- END HEADER SEARCH -->
+
+
+        </div>
+        <!-- END HEADER CONTAINER -->
+
+    </header>
+    <!-- END SITE HEADER -->

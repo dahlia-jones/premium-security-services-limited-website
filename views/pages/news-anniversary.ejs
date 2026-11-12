@@ -1,0 +1,61 @@
+<%- include('../partials/head', { title: 'PSSL 22nd Anniversary Church Service | PSSL News', bodyClass: 'blogpage' }) %>
+<%- include('../partials/header') %>
+
+<!-- ===== FULL ARTICLE HERO ===== -->
+
+<section class="news-detail-hero" aria-labelledby="news-detail-title">
+
+    <div class="news-detail-hero-content">
+
+        <p class="news-detail-hero-category">
+            <%= post.category %>
+        </p>
+
+        <h1 id="news-detail-title">
+            <%= post.title %>
+        </h1>
+
+        <p class="news-detail-hero-date">
+            <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+            <%= post.year %>
+        </p>
+
+    </div>
+
+</section>
+
+<main id="main-content">
+  <section class="blog-main-section news-detail-section" aria-label="News article">
+    <div class="blog-main-container">
+      <article class="news-full-article">
+        <%- include('../partials/news-article-start', { post: post }) %>
+        <div class="blog-article-content">
+          <p>Premium Security Services Limited (PSSL) commemorated its 22nd anniversary with a special church service held under the theme <strong>“Called to Serve — Chosen to Protect.”</strong> The occasion brought together clients, the Board of Directors, management, employees and their families in a spirit of thanksgiving, reflection and unity.</p>
+          <p>The anniversary service provided an opportunity to reflect on the company's journey, recognise the contributions of those who have supported its growth, and reaffirm its commitment to delivering professional security services throughout Trinidad and Tobago.</p>
+
+          <h2>Celebrating 22 Years of Service and Commitment</h2>
+          <p>For 22 years, PSSL has continued to build its reputation through professionalism, integrity, dedication and an unwavering commitment to serving its clients and communities.</p>
+          <p>The anniversary church service reflected the company's guiding principles and the importance of gratitude, unity and shared responsibility in maintaining the standards upon which PSSL was founded.</p>
+          <div class="blog-article-highlight"><span class="blog-highlight-label">Anniversary Theme</span><blockquote>“Called to Serve — Chosen to Protect”</blockquote></div>
+          <p>The theme reflects the company's commitment to service, its responsibility to protect, and the dedication of its personnel in fulfilling this important role.</p>
+
+          <h2>Honouring Our People and Our Purpose</h2>
+          <p>Central to the celebration was the recognition of the Board of Directors, management, employees and their families, whose dedication, contributions and continued support have played an essential role in the company's development and success.</p>
+          <p>PSSL takes great pride in the well-being of its employees, recognising that its people are the foundation of the organisation. The company remains committed to fostering a supportive working environment where employees are valued, respected and provided with opportunities for personal and professional development.</p>
+          <p>PSSL firmly believes that <strong>when employees are supported and well cared for, they are better positioned to deliver the exceptional service and protection that clients deserve.</strong></p>
+          <p>From the Board of Directors and management to the security personnel serving across various locations and the administrative teams supporting daily operations, every individual contributes to the company's continued success.</p>
+
+          <h2>Looking Towards the Future</h2>
+          <p>As PSSL celebrates this important milestone, the company remains focused on strengthening its operations, investing in its people and maintaining the high standards of service expected by its clients.</p>
+          <p>Guided by its motto, <strong>“Excellence through Performance,”</strong> PSSL looks forward to continuing its contribution to the safety and security of individuals, businesses and communities throughout Trinidad and Tobago.</p>
+          <p>The company extends its sincere appreciation to its clients, Board of Directors, management, employees and their families for their continued trust, dedication and support throughout its 22-year journey.</p>
+        </div>
+        <%- include('../partials/news-article-end') %>
+      </article>
+      <%- include('../partials/news-sidebar', { posts: posts }) %>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>
+</body>
+</html>

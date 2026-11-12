@@ -1,0 +1,98 @@
+
+<%- include('../partials/head', {
+    title: 'News & Announcements | Premium Security Services Limited',
+    bodyClass: 'blogpage'
+}) %>
+
+<%- include('../partials/header') %>
+
+<main id="main-content">
+
+    <!-- =====================================
+         BLOG PAGE HERO BANNER
+    ====================================== -->
+
+    <section
+        class="blog-hero-banner"
+        aria-labelledby="blog-hero-title"
+    >
+        <div class="blog-hero-overlay">
+
+            <div class="blog-hero-content">
+
+                <p class="section-label">
+                    Our Insights
+                </p>
+
+                <h1 id="blog-hero-title">
+                    Latest News &amp;<br>
+                    Insights
+                </h1>
+
+                <p class="blog-hero-description">
+                    Discover company news, special events,
+                    industry insights and the latest
+                    updates from Premium Security Services Ltd.
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================
+         BLOG MAIN CONTENT
+    ====================================== -->
+
+    <section
+        class="blog-main-section"
+        aria-label="Latest PSSL News"
+    >
+        <div class="blog-main-container">
+
+            <!-- ===== ARTICLE PREVIEW CARDS ===== -->
+
+            <div class="news-card-list">
+
+                <% posts.forEach(function(item) { %>
+
+                    <%- include('../partials/news-card', {
+                        item: item
+                    }) %>
+
+                <% }) %>
+
+                <!-- VIEW ALL POSTS BUTTON -->
+
+                <a
+                    class="news-view-all"
+                    href="/blog"
+                >
+                    View All Posts
+
+                    <i
+                        class="fa-solid fa-arrow-right"
+                        aria-hidden="true"
+                    ></i>
+
+                </a>
+
+            </div>
+
+
+            <!-- ===== BLOG SIDEBAR ===== -->
+
+            <%- include('../partials/news-sidebar', {
+                posts: posts
+            }) %>
+
+        </div>
+    </section>
+
+</main>
+
+<%- include('../partials/footer') %>
+
+</body>
+</html>

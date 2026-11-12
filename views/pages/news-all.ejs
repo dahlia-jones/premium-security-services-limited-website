@@ -1,0 +1,29 @@
+<%- include('../partials/head', { title: 'All News | Premium Security Services Limited', bodyClass: 'blogpage' }) %>
+<%- include('../partials/header') %>
+<main id="main-content">
+  <section class="news-page-heading" aria-labelledby="all-news-title">
+    <div class="news-heading-inner">
+      <nav class="news-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/news">News</a><span aria-hidden="true">/</span><span>All Posts</span></nav>
+      <p class="section-label">All Posts</p>
+      <h1 id="all-news-title">News Archive</h1>
+      <p>Browse company news, events and announcements from PSSL.</p>
+    </div>
+  </section>
+  <section class="blog-main-section" aria-label="News archive">
+    <div class="blog-main-container">
+      <div class="news-card-list">
+        <% if (filteredPosts.length) { %>
+          <% filteredPosts.forEach(function(item) { %>
+            <%- include('../partials/news-card', { item: item }) %>
+          <% }) %>
+        <% } else { %>
+          <div class="news-empty-state"><h2>No matching articles</h2><p>Try a different search term or browse all news.</p><a class="news-read-more" href="/news/all">Show All Posts <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+        <% } %>
+      </div>
+      <%- include('../partials/news-sidebar', { posts: posts, q: q, category: category }) %>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>
+</body>
+</html>

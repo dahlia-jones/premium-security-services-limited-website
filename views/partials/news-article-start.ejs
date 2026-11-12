@@ -1,0 +1,30 @@
+
+<!-- ===== ARTICLE BREADCRUMBS ===== -->
+
+<nav class="news-detail-breadcrumb" aria-label="Breadcrumb">
+
+    <a href="/">Home</a>
+
+    <span aria-hidden="true">›</span>
+
+    <a href="/blog">News &amp; Announcements</a>
+
+    <span aria-hidden="true">›</span>
+
+    <span aria-current="page">
+        <%= post.title %>
+    </span>
+
+</nav>
+
+
+<!-- ===== ARTICLE FEATURED IMAGE ===== -->
+
+<figure class="news-detail-featured-image">
+
+    <img
+        src="<%= post.image %>"
+        alt="<%= post.alt %>"
+    >
+
+</figure>

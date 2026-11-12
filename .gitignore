@@ -42,3 +42,33 @@ db.sqlite3-*
 
 # VS Code
 .vscode/
+
+
+# =====================================
+# PSSL WEBSITE - NODE JS CONVERSION
+# =====================================
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python / Django
+.pssl-env/
+__pycache__/
+*.pyc
+db.sqlite3
+
+# Sensitive application files
+private_resumes/
+media/
+
+# Generated files
+staticfiles/
+
+# macOS
+.DS_Store

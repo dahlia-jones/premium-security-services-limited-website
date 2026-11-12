@@ -1,0 +1,79 @@
+
+<!-- ==========================================
+     BLOG ARTICLE PREVIEW CARD
+========================================== -->
+
+<article class="news-card">
+
+    <!-- ARTICLE IMAGE -->
+
+    <a
+        class="news-card-image"
+        href="/blog/<%= item.slug %>"
+        aria-label="Read <%= item.title %>"
+    >
+        <img
+            src="<%= item.image %>"
+            alt="<%= item.alt %>"
+            loading="lazy"
+        >
+    </a>
+
+
+    <!-- ARTICLE INFORMATION -->
+
+    <div class="news-card-body">
+
+        <!-- CATEGORY -->
+
+        <p class="news-card-category">
+            <%= item.category %>
+            <span class="news-label-line" aria-hidden="true"></span>
+        </p>
+
+
+        <!-- ARTICLE TITLE -->
+
+        <h2>
+            <a href="/blog/<%= item.slug %>">
+                <%= item.title %>
+            </a>
+        </h2>
+
+
+        <!-- PUBLICATION YEAR -->
+
+        <p class="news-card-date">
+            <i
+                class="fa-regular fa-calendar"
+                aria-hidden="true"
+            ></i>
+
+            <%= item.year %>
+        </p>
+
+
+        <!-- ARTICLE DESCRIPTION -->
+
+        <p class="news-card-excerpt">
+            <%= item.excerpt %>
+        </p>
+
+
+        <!-- READ MORE BUTTON -->
+
+        <a
+            class="news-read-more"
+            href="/blog/<%= item.slug %>"
+        >
+            Read More
+
+            <i
+                class="fa-solid fa-arrow-right"
+                aria-hidden="true"
+            ></i>
+        </a>
+
+    </div>
+
+</article>

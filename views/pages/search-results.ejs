@@ -1,0 +1,82 @@
+
+<%- include('../partials/head') %>
+
+<%- include('../partials/header') %>
+
+<main id="main-content">
+
+    <!-- ========== SEARCH RESULTS ========== -->
+
+    <section class="search-results-section">
+
+        <div class="search-results-container">
+
+            <h1>Search Results</h1>
+
+            <% if (query) { %>
+
+                <p class="search-results-summary">
+                    <%= results.length %>
+                    result(s) found for
+                    "<%= query %>"
+                </p>
+
+                <% if (results.length > 0) { %>
+
+                    <div class="search-results-list">
+
+                        <% results.forEach((result) => { %>
+
+                            <article class="search-result-card">
+
+                                <h2>
+                                    <a href="<%= result.url %>">
+                                        <%= result.title %>
+                                    </a>
+                                </h2>
+
+                                <p>
+                                    <%= result.description %>
+                                </p>
+
+                                <a
+                                    class="search-result-link"
+                                    href="<%= result.url %>"
+                                >
+                                    View Page →
+                                </a>
+
+                            </article>
+
+                        <% }); %>
+
+                    </div>
+
+                <% } else { %>
+
+                    <p>
+                        No matching pages were found.
+                        Please try another search term.
+                    </p>
+
+                <% } %>
+
+            <% } else { %>
+
+                <p>
+                    Enter a search term using the
+                    search icon in the navigation bar.
+                </p>
+
+            <% } %>
+
+        </div>
+
+    </section>
+
+</main>
+
+<%- include('../partials/footer') %>
+
+</body>
+</html>

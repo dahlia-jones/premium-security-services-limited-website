@@ -1,0 +1,94 @@
+<aside class="blog-sidebar" aria-label="News navigation">
+  
+<!-- ========== BLOG SEARCH ========== -->
+
+<div class="blog-sidebar-search">
+
+    <form
+        class="blog-search-form"
+        role="search"
+        action="/blog/all"
+        method="get"
+    >
+
+        <label
+            class="visually-hidden"
+            for="blog-search-input"
+        >
+            Search articles
+        </label>
+
+        <input
+            id="blog-search-input"
+            type="search"
+            name="q"
+            placeholder="Search articles..."
+            value="<%= typeof q !== 'undefined' ? q : '' %>"
+            maxlength="100"
+        >
+
+        <button
+            type="submit"
+            class="blog-search-button"
+            aria-label="Search articles"
+        >
+            <img
+                src="/images/services-search.svg"
+                alt=""
+                class="blog-search-icon"
+                aria-hidden="true"
+            >
+        </button>
+
+    </form>
+
+</div>
+  <section class="blog-sidebar-card blog-categories" aria-labelledby="blog-categories-heading">
+    <h3 id="blog-categories-heading">Categories</h3>
+    <nav aria-label="News categories">
+      <ul class="blog-category-list">
+        <li><a href="/blog" <%= typeof category !== 'undefined' && category === 'all' ? 'aria-current="page"' : '' %>><span>All Posts</span><span class="blog-category-count"><%= posts.length %></span></a></li>
+        <li><a href="/blog/all?category=company" <%= typeof category !== 'undefined' && category === 'company' ? 'aria-current="page"' : '' %>><span>Company News</span><span class="blog-category-count"><%= posts.filter(p => p.categoryKey === 'company').length %></span></a></li>
+        <li><a href="/blog/all?category=events" <%= typeof category !== 'undefined' && category === 'events' ? 'aria-current="page"' : '' %>><span>Events &amp; Celebrations</span><span class="blog-category-count"><%= posts.filter(p => p.categoryKey === 'events').length %></span></a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <section class="blog-sidebar-card blog-recent-posts" aria-labelledby="blog-recent-heading">
+    <h3 id="blog-recent-heading">Recent Posts</h3>
+    <div class="blog-recent-posts-list">
+      <% posts.forEach(function(item) { %>
+      <article class="blog-recent-post">
+        <a class="blog-recent-post-image" href="/blog/<%= item.slug %>" aria-label="Read <%= item.title %>">
+          <img src="<%= item.image %>" alt="" loading="lazy">
+        </a>
+        <div class="blog-recent-post-content">
+          <span class="blog-recent-post-category"><%= item.category %></span>
+          <h4><a href="/blog/<%= item.slug %>"><%= item.title %></a></h4>
+          <span class="blog-recent-post-date"><%= item.year %></span>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="blog-sidebar-card blog-upcoming-news" aria-labelledby="upcoming-news-heading">
+    <span class="blog-sidebar-eyebrow">Coming Soon</span>
+    <h3 id="upcoming-news-heading">Upcoming News</h3>
+    <div class="blog-upcoming-item">
+      <div class="blog-upcoming-icon" aria-hidden="true"><i class="fa-regular fa-calendar"></i></div>
+      <div class="blog-upcoming-content"><h4>PSSL Christmas Celebration</h4><p>Further details about our upcoming Christmas celebration will be shared soon.</p></div>
+    </div>
+    <div class="blog-upcoming-item">
+      <div class="blog-upcoming-icon" aria-hidden="true"><i class="fa-solid fa-gift"></i></div>
+      <div class="blog-upcoming-content"><h4>Christmas Care Packages</h4><p>Updates on our festive care package initiative will be announced in due course.</p></div>
+    </div>
+  </section>
+
+  <section class="blog-sidebar-card blog-contact-card" aria-labelledby="blog-contact-heading">
+    <div class="blog-contact-icon"><img class="home-svg-icon-image" src="/images/olive-check.svg" alt=""></div>
+    <h3 id="blog-contact-heading">Need a Security Solution?</h3>
+    <p>Let our experienced team help you find a security solution suited to your needs.</p>
+    <a href="/contact" class="blog-contact-button">Contact Us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+  </section>
+</aside>

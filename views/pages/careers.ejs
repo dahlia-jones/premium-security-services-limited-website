@@ -1,0 +1,528 @@
+<%- include('../partials/head', {
+    title: 'Careers | Premium Security Services Limited',
+    bodyClass: 'career-page'
+}) %>
+
+<%- include('../partials/header') %>
+
+<%
+const values = typeof formData !== 'undefined' && formData ? formData : {};
+const displayMessages = typeof messages !== 'undefined' && Array.isArray(messages) ? messages : [];
+const displayErrors = typeof errors !== 'undefined' && Array.isArray(errors) ? errors : [];
+%>
+<main id="main-content">
+<!-- ========= CAREER PAGE HERO BANNER ========== -->
+    <section
+        class="career-hero-banner"
+        aria-labelledby="career-hero-title"
+    >
+        <div class="career-hero-overlay">
+            <div class="career-hero-content">
+
+                <p class="section-label">Careers</p>
+
+                <h1 id="career-hero-title">
+                    Build Your Career<br>
+                    With Us
+                </h1>
+
+                <p class="career-hero-description">
+                    Join a team committed to discipline,
+                    professionalism and service.
+                </p>
+
+                <a
+                    class="career-hero-button"
+                    href="#upcoming-roles"
+                >
+                    Explore Opportunities
+                    <span aria-hidden="true">→</span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== POSITION TYPES ========== -->
+
+    <section
+        class="position-type"
+        aria-labelledby="position-type-title"
+    >
+        <div class="position-type-container">
+
+            <div class="position-type-heading">
+                <p class="section-label">Opportunities</p>
+
+                <h2 id="position-type-title">
+                    Find Your Place On Our Team
+                </h2>
+
+                <p>
+                    At PSSL, our people make the difference.
+                    Explore the areas below to see where your skills
+                    and experience can help us deliver a safer,
+                    more secure Trinidad and Tobago.
+                </p>
+            </div>
+
+            <div class="position-type-grid">
+
+                <!-- Security Officers -->
+                <article class="position-type-card">
+
+                    <div class="position-type-icon" aria-hidden="true">
+                        <img
+                            class="career-svg-icon"
+                            src="/images/career-shield.svg"
+                            alt=""
+                        >
+                    </div>
+
+                    <h3>Security Personnel</h3>
+
+                    <p>
+                        Safeguard people, property, and assets through vigilance, 
+                        professionalism, and a commitment to safety.
+                    </p>
+
+                    <a
+                        class="careers-position-link"
+                        href="#careers-application"
+                    >
+                        Submit Your Résumé
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                </article>
+
+                <!-- Supervisors and Operations -->
+                <article class="position-type-card">
+
+                    <div class="position-type-icon" aria-hidden="true">
+                        <img
+                            class="career-svg-icon"
+                            src="/images/career-users.svg"
+                            alt=""
+                        >
+                    </div>
+
+                    <h3>Supervisors &amp; Operations</h3>
+
+                    <p>
+                        Lead security teams, coordinate daily operations, 
+                        and maintain high standards of service and performance.
+                    </p>
+
+                    <a
+                        class="careers-position-link"
+                        href="#careers-application"
+                    >
+                        Submit Your Résumé
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                </article>
+
+                <!-- Administration and Support -->
+                <article class="position-type-card">
+
+                    <div class="position-type-icon" aria-hidden="true">
+                        <img
+                            class="career-svg-icon"
+                            src="/images/career-doc.svg"
+                            alt=""
+                        >
+                    </div>
+
+                    <h3>Administration &amp; Support</h3>
+
+                    <p>
+                        Support operational excellence through efficient 
+                        administration, coordination, and essential business functions.
+                    </p>
+
+                    <a
+                        class="careers-position-link"
+                        href="#careers-application"
+                    >
+                        Submit Your Résumé
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+<!-- ========== UPCOMING ROLES ========== -->
+
+    <section
+        class="upcoming-roles"
+        id="upcoming-roles"
+        aria-labelledby="upcoming-roles-title"
+    >
+        <div class="upcoming-roles-container">
+
+            <div class="upcoming-roles-heading">
+                <p class="section-label">Career Opportunities</p>
+
+                <h2 id="upcoming-roles-title">
+                    Upcoming Opportunities
+                </h2>
+
+                <p class="upcoming-roles-intro">
+                    Find your next opportunity with PSSL.
+                </p>
+            </div>
+
+            <div class="upcoming-roles-grid">
+
+                <article
+                    class="upcoming-roles-card"
+                    aria-labelledby="security-guard-title"
+                >
+                    <div class="upcoming-role-details">
+                        <p class="upcoming-role-status">Now Hiring</p>
+
+                        <h3 id="security-guard-title">
+                            Security Officer
+                        </h3>
+
+                        <p class="upcoming-role-location">
+                            Trinidad and Tobago
+                        </p>
+
+                        <p class="upcoming-role-description">
+                            Help protect people, property and peace of mind.
+                        </p>
+                    </div>
+
+                    <div class="upcoming-role-action">
+                        <a
+                            class="upcoming-role-link"
+                            href="#careers-application"
+                        >
+                            Submit Your Résumé
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+    
+<!-- ========== RESUME SUBMISSION ========== -->
+    <section class="contact-resume" id="careers-application" aria-labelledby="careers-application-title">
+        <div class="careers-application-container">
+
+            <!-- Left information panel -->
+            <div class="careers-application-introduction">
+                <p class="section-label">Join PSSL</p>
+
+                <h2 class="careers-application-title">
+                    Your Next Chapter<br>
+                    Starts Here
+                </h2>
+
+                <p class="careers-application-description">
+                    At PSSL, we value discipline, integrity and a commitment to protecting others. 
+                    Whether your strengths lie in security, operations or administration, we welcome
+                    the opportunity to learn more about you.
+                    Don’t see a suitable vacancy? Submit your résumé for consideration when opportunities
+                    become available.
+                </p>
+
+                <ul class="careers-application-steps">
+                    <li>
+                        <span
+                            class="careers-step-icon"
+                            aria-hidden="true"
+                        >✓</span>
+
+                        <span>Provide your contact details and preferred position</span>
+                    </li>
+
+                    <li>
+                        <span
+                            class="careers-step-icon"
+                            aria-hidden="true"
+                        >✓</span>
+
+                        <span>Highlight your qualifications, relevant experience and professional skills</span>
+                    </li>
+
+                    <li>
+                        <span
+                            class="careers-step-icon"
+                            aria-hidden="true"
+                        >✓</span>
+
+                        <span>Upload an up-to-date résumé outlining your employment history</span>
+                    </li>
+
+                    <li>
+                        <span
+                            class="careers-step-icon"
+                            aria-hidden="true"
+                        >✓</span>
+
+                        <span>Include a brief cover note explaining your interest in joining PSSL</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Right application form panel -->
+            <div class="careers-application-content">
+                <p class="section-label">Apply Today</p>
+
+                <h2 id="careers-application-title">
+                    Submit Your Résumé
+                </h2>
+                <!-- Server feedback populated by the future Express controller -->
+                <% for (const message of displayMessages) { %>
+                    <div class="careers-django-message" role="status"><%= message %></div>
+                <% } %>
+                <% if (displayErrors.length) { %>
+                    <div class="careers-django-errors" role="alert">
+                        <p>Please correct the following errors:</p>
+                        <ul>
+                        <% for (const error of displayErrors) { %>
+                            <li><%= error %></li>
+                        <% } %>
+                        </ul>
+                    </div>
+                <% } %>
+
+
+                <p class="careers-form-instructions">
+                    Fields marked with an asterisk (*) are required.
+                </p>
+
+                <form
+                    class="careers-application-form"
+                    id="careers-application-form"
+                    method="post"
+                    action="/careers"
+                    enctype="multipart/form-data"
+                    novalidate
+                >
+                    <% if (typeof csrfToken === 'string' && csrfToken) { %>
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <% } %>
+
+                    <!-- Spam protection: leave this field empty -->
+
+                    <div class="website-honeypot" aria-hidden="true">
+
+                        <label for="careers-company-website">
+                            Company Website
+                        </label>
+
+                        <input
+                            type="text"
+                            id="careers-company-website"
+                            name="company_website"
+                            value=""
+                            tabindex="-1"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+                    <!-- Name and email -->
+                    <div class="careers-form-row">
+
+                        <div class="careers-form-field">
+                            <label for="careers-full-name">
+                                Full Name
+                                <span aria-hidden="true">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="careers-full-name"
+                                name="full_name"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                maxlength="150"
+                                required
+                                value="<%= values.full_name ?? "" %>"
+                            >
+                        </div>
+
+                        <div class="careers-form-field">
+                            <label for="careers-email">
+                                Email Address
+                                <span aria-hidden="true">*</span>
+                            </label>
+
+                            <input
+                                type="email"
+                                id="careers-email"
+                                name="email"
+                                placeholder="Enter your email address"
+                                autocomplete="email"
+                                required
+                                value="<%= values.email ?? "" %>"
+                            >
+                        </div>
+
+                    </div>
+
+                    <!-- Phone and position -->
+                    <div class="careers-form-row">
+
+                        <div class="careers-form-field">
+                            <label for="careers-phone">
+                                Phone Number
+                                <span aria-hidden="true">*</span>
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="careers-phone"
+                                name="phone"
+                                placeholder="Enter your phone number"
+                                autocomplete="tel"
+                                maxlength="30"
+                                required
+                                value="<%= values.phone ?? "" %>"
+                            >
+                        </div>
+
+                        <div class="careers-form-field">
+                            <label for="careers-position">
+                                Position of Interest
+                                <span aria-hidden="true">*</span>
+                            </label>
+                            
+                            <input
+                                type="text"
+                                id="careers-position"
+                                name="position"
+                                placeholder="Enter the role you’re interested in"
+                                maxlength="150"
+                                required
+                                value="<%= values.position ?? "" %>"
+                            >   
+                        </div>
+
+                    </div>
+
+                    <!-- Résumé upload -->
+                    <div class="careers-form-field">
+                        <label for="careers-resume">
+                            Upload Résumé
+                            <span aria-hidden="true">*</span>
+                        </label>
+
+                        <div class="careers-upload-area">
+                            <div
+                                class="careers-upload-icon"
+                                aria-hidden="true"
+                            >
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    focusable="false"
+                                >
+                                    <path
+                                        d="m21 11-8.5 8.5a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7l-9 9a2 2 0 0 1-2.8-2.8L15 6"
+                                    />
+                                </svg>
+                            </div>
+
+                            <input
+                                type="file"
+                                id="careers-resume"
+                                name="resume"
+                                accept=".pdf,.docx"
+                                aria-describedby="careers-resume-help"
+                                required
+                            >
+
+                            <p
+                                class="careers-upload-help"
+                                id="careers-resume-help"
+                            >
+                                Accepted formats: PDF or DOCX. Maximum file size: 3 MB.
+                            </p>
+
+                            <p
+                                class="careers-selected-file"
+                                id="careers-selected-file"
+                                aria-live="polite"
+                            ></p>
+                        </div>
+                    </div>
+
+                    <!-- Optional cover note -->
+                    <div class="careers-form-field">
+                        <label for="careers-cover-note">
+                            Cover Note
+                            <span class="careers-field-optional">
+                                (optional)
+                            </span>
+                        </label>
+
+                        <textarea
+                            id="careers-cover-note"
+                            name="cover_note"
+                            rows="4"
+                            maxlength="5000"
+                            placeholder="Tell us a little about yourself and your interests..."
+                        ><%= values.cover_note ?? "" %></textarea>
+                    </div>
+
+                    <!-- Privacy acknowledgement -->
+                    <div class="careers-privacy-field">
+                        <input
+                            type="checkbox"
+                            id="careers-privacy"
+                            name="privacy_acknowledged"
+                            value="yes"
+                            <%= values.privacy_acknowledged === "yes" ? "checked" : "" %>
+                            required
+                            
+                        >
+
+                        <label for="careers-privacy">
+                            I have read the
+                            <a href="/privacy" target="_blank" rel="noopener noreferrer">
+                                Privacy Notice
+                            </a>.
+                        </label>
+                    </div>
+
+                    <button
+                        class="careers-submit-button"
+                        type="submit"
+                    >
+                        Submit Application
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                    <p
+                        class="careers-form-status"
+                        id="careers-form-status"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<%- include('../partials/footer') %>
+
+</body>
+</html>

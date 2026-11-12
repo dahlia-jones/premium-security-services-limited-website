@@ -1,0 +1,63 @@
+<%- include('../partials/head', { title: 'PSSL Launches Its New Corporate Website | PSSL News', bodyClass: 'blogpage' }) %>
+<%- include('../partials/header') %>
+
+<!-- ===== FULL ARTICLE HERO ===== -->
+
+<section class="news-detail-hero" aria-labelledby="news-detail-title">
+
+    <div class="news-detail-hero-content">
+
+        <p class="news-detail-hero-category">
+            <%= post.category %>
+        </p>
+
+        <h1 id="news-detail-title">
+            <%= post.title %>
+        </h1>
+
+        <p class="news-detail-hero-date">
+            <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+            <%= post.year %>
+        </p>
+
+    </div>
+
+</section>
+
+<main id="main-content">
+  <section class="blog-main-section news-detail-section" aria-label="News article">
+    <div class="blog-main-container">
+      <article class="news-full-article">
+        <%- include('../partials/news-article-start', { post: post }) %>
+        <div class="blog-article-content">
+          <p>Premium Security Services Limited (PSSL) is pleased to announce the launch of its newly developed corporate website, marking another step forward in the company's commitment to accessibility, communication and professional service delivery.</p>
+          <p>The new website introduces a modern, user-friendly digital platform designed to provide clients, prospective employees and the wider public with convenient access to information about PSSL and its security services.</p>
+
+          <h2>A Modern Digital Experience</h2>
+          <p>Designed with accessibility, functionality and ease of navigation in mind, the new platform reflects PSSL's corporate identity and longstanding commitment to delivering excellence in the security industry.</p>
+          <p>Visitors can explore the company's history, mission, vision, core values and comprehensive range of security solutions available to individuals, businesses and organisations throughout Trinidad and Tobago.</p>
+
+          <h2>Connecting with Our Clients and Communities</h2>
+          <p>The website offers several features designed to improve communication and engagement, including:</p>
+          <ul>
+            <li><strong>Security Services:</strong> Information on PSSL's professional security solutions and operational capabilities.</li>
+            <li><strong>Careers:</strong> A dedicated recruitment section where prospective candidates can explore career opportunities and submit their résumés.</li>
+            <li><strong>Contact and Enquiries:</strong> An accessible platform for individuals and organisations to submit enquiries directly to the company.</li>
+            <li><strong>News and Announcements:</strong> A dedicated space for company updates, activities, milestones and upcoming events.</li>
+          </ul>
+
+          <h2>Moving Forward with Innovation</h2>
+          <p>The launch reflects PSSL's ongoing efforts to strengthen its corporate presence while embracing modern technology to improve accessibility and communication.</p>
+          <p>As the company continues to grow, its website will serve as an important platform for sharing information, recognising company achievements and maintaining meaningful connections with clients, employees and the wider community.</p>
+          <p>Guided by its motto, <strong>“Excellence through Performance,”</strong> PSSL remains committed to combining its longstanding experience with continuous improvement and innovation.</p>
+          <p><strong>Explore our new website and discover the PSSL difference.</strong></p>
+        </div>
+        <%- include('../partials/news-article-end') %>
+      </article>
+      <%- include('../partials/news-sidebar', { posts: posts }) %>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>
+</body>
+</html>
