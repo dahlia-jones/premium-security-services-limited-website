@@ -2,10 +2,11 @@
   "name": "pssl-website",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "app.js",
   "scripts": {
     "start": "node app.js",
-    "dev": "node --watch app.js"
+    "dev": "node --watch app.js",
+    "build": "echo \"No build step required\""
   },
   "repository": {
     "type": "git",
