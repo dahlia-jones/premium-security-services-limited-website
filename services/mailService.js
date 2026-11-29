@@ -61,7 +61,7 @@ async function sendEmail({
     text,
     html,
     replyTo,
-    attachments
+    attachments = []
 }) {
 
     if (!to || !subject || !text) {

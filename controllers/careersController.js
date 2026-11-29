@@ -13,6 +13,10 @@ const {
     scanResume
 } = require("../services/malwareScanService");
 
+const {
+    buildCareersEmail
+} = require("../services/careersEmailTemplate");
+
 // ==========================================
 // DISPLAY FORM WITH FEEDBACK
 // ==========================================
@@ -221,16 +225,38 @@ Submitted through the PSSL website.
         // 7. SEND APPLICATION EMAIL
         // ==================================
 
+
+
+        const resumeFilename = safeResumeFilename(
+            req.file.originalname
+        );
+
+        const emailHtml = buildCareersEmail({
+            full_name,
+            email,
+            phone,
+            position,
+            cover_note,
+            privacy_acknowledged,
+            resumeFilename
+        });
+
         await sendEmail({
             to: recipient,
             subject,
+
+            // Keep your existing plain-text version as a fallback.
             text: emailText,
+
+            // Styled email version.
+            html: emailHtml,
+
+            // Staff can reply directly to the applicant.
             replyTo: email,
+
             attachments: [
                 {
-                    filename: safeResumeFilename(
-                        req.file.originalname
-                    ),
+                    filename: resumeFilename,
                     content: req.file.buffer,
                     contentType:
                         resumeResult.fileType === ".pdf"
@@ -239,7 +265,8 @@ Submitted through the PSSL website.
                 }
             ]
         });
-
+        
+        
         // ==================================
         // 8. DISPLAY SUCCESS MESSAGE
         // ==================================

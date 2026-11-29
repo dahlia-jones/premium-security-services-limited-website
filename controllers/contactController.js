@@ -1,7 +1,10 @@
-
 const { validationResult } = require("express-validator");
 
 const { sendEmail } = require("../services/mailService");
+
+const {
+    buildContactEmail
+} = require("../services/contactEmailTemplate");
 
 // ==========================================
 // PSSL CONTACT US CONTROLLER
@@ -33,7 +36,7 @@ async function submitContact(req, res) {
         service,
         message,
         company_website
-    } = req.body;
+    } = req.body || {};
 
     // Preserve entered values if validation fails
     const formData = {
@@ -48,7 +51,8 @@ async function submitContact(req, res) {
         return res.status(status).render("pages/contact", {
             formData,
             errors,
-            messages
+            messages,
+            csrfToken: res.locals.csrfToken || ""
         });
     };
 
@@ -77,6 +81,13 @@ async function submitContact(req, res) {
         return renderContact(400, errors);
     }
 
+    // Reject service values outside the supported options
+    if (!Object.prototype.hasOwnProperty.call(serviceLabels, service)) {
+        return renderContact(400, [
+            "Please select a valid service."
+        ]);
+    }
+
     // ==========================================
     // FORMAT OUTGOING EMAIL
     // ==========================================
@@ -86,11 +97,12 @@ async function submitContact(req, res) {
     const subject =
         `PSSL Website Enquiry - ${selectedService}`;
 
+    // Plain-text fallback
     const emailText = `
 NEW WEBSITE ENQUIRY
 Premium Security Services Limited
 
-----------------------------------------
+CONTACT DETAILS
 
 Full Name:
 ${full_name}
@@ -104,27 +116,34 @@ ${phone || "Not provided"}
 Service Required:
 ${selectedService}
 
-----------------------------------------
-
 MESSAGE
 
 ${message}
 
-----------------------------------------
-
 Submitted through the PSSL website.
+
+Reply to this email to contact the sender.
     `.trim();
 
     // ==========================================
-    // SEND EMAIL
+    // BUILD HTML AND SEND EMAIL
     // ==========================================
 
     try {
+
+        const emailHtml = buildContactEmail({
+            full_name,
+            email,
+            phone,
+            service: selectedService,
+            message
+        });
 
         await sendEmail({
             to: process.env.CONTACT_RECIPIENT,
             subject,
             text: emailText,
+            html: emailHtml,
             replyTo: email
         });
 
@@ -134,7 +153,8 @@ Submitted through the PSSL website.
             errors: [],
             messages: [
                 "Thank you for contacting PSSL. Your enquiry has been submitted successfully."
-            ]
+            ],
+            csrfToken: res.locals.csrfToken || ""
         });
 
     } catch (error) {

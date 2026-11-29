@@ -44,6 +44,15 @@ router.get("/contact", (req, res) => {
     });
 });
 
+// ========== PRIVACY ==========
+router.get("/privacy", (req, res) => {
+    res.render("pages/privacy",{
+        title: "Privacy| Premium Security Services Limited",
+        bodyClass: "privacy-page",
+        activePage: "privacy"
+    });
+});
+
 
  // ==========================================
  // WEBSITE SEARCH

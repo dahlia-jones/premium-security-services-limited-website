@@ -1,18 +1,34 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    
     /* =====================================
-       1. HEADER BACKGROUND ON SCROLL
+    1. HEADER BACKGROUND AND SCROLL BEHAVIOUR
     ===================================== */
 
     const header = document.querySelector(".site-header");
 
     if (header) {
+
+        const greenHeaderPoint = 30;
+        const hideHeaderPoint = 180;
+
         function updateHeader() {
+
+            const scrollPosition = window.scrollY;
+
+            // Turn the header green after a small scroll.
             header.classList.toggle(
                 "is-scrolled",
-                window.scrollY > 30
+                scrollPosition > greenHeaderPoint
             );
+
+            // Hide the header after scrolling farther down.
+            header.classList.toggle(
+                "is-hidden",
+                scrollPosition > hideHeaderPoint
+            );
+
         }
 
         updateHeader();
@@ -20,7 +36,9 @@ document.addEventListener("DOMContentLoaded", () => {
         window.addEventListener("scroll", updateHeader, {
             passive: true
         });
+
     }
+
 
 
     /* =====================================
