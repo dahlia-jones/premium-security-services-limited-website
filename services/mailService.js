@@ -29,13 +29,52 @@ async function sendEmail({
         throw new Error("Missing required email information.");
     }
 
-    // Careers attachments need separate handling
-    // because GoDaddy has a 2 MB attachment limit.
-    if (attachments.length > 0) {
-        throw new Error(
-            "RESUME_ATTACHMENT_DELIVERY_NOT_CONFIGURED"
-        );
-    }
+        
+    // ==========================================
+    // VALIDATE AND PREPARE ATTACHMENTS
+    // ==========================================
+
+    const MAX_ATTACHMENT_SIZE = 2 * 1024 * 1024;
+
+    const preparedAttachments = attachments.map(file => {
+
+        if (!Buffer.isBuffer(file.content)) {
+            throw new Error("INVALID_ATTACHMENT_CONTENT");
+        }
+
+        if (
+            file.content.length === 0 ||
+            file.content.length > MAX_ATTACHMENT_SIZE
+        ) {
+            throw new Error("ATTACHMENT_TOO_LARGE");
+        }
+
+        const filename = file.filename;
+
+        // Restrict names to simple, safe filenames.
+        if (
+            typeof filename !== "string" ||
+            !/^applicant-resume\.(pdf|docx)$/.test(filename)
+        ) {
+            throw new Error("INVALID_ATTACHMENT_FILENAME");
+        }
+
+        const expectedMime =
+            filename.endsWith(".pdf")
+                ? "application/pdf"
+                : "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+        if (file.contentType !== expectedMime) {
+            throw new Error("INVALID_ATTACHMENT_TYPE");
+        }
+
+        return {
+            filename,
+            content: file.content.toString("base64"),
+            contentType: expectedMime
+        };
+    });
+
 
     // ======================================
     // BUILD EMAIL MESSAGE
@@ -43,12 +82,18 @@ async function sendEmail({
 
     const recipients = Array.isArray(to) ? to : [to];
 
+    
     const payload = {
         to: recipients,
         subject,
+
         ...(text ? { text } : {}),
         ...(html ? { html } : {}),
-        ...(replyTo ? { replyTo } : {})
+        ...(replyTo ? { replyTo } : {}),
+
+        ...(preparedAttachments.length > 0
+            ? { attachments: preparedAttachments }
+            : {})
     };
 
     // ======================================

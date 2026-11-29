@@ -147,7 +147,8 @@ async function submitCareersApplication(req, res) {
 
         if (!scanResult.clean) {
 
-            if (scanResult.reason === "MALWARE_DETECTED") {
+            if (scanResult.reason === "MALWARE_DETECTED" ||
+                scanResult.reason === "SCAN_REJECTED") {
 
                 return renderCareers(
                     res,

@@ -633,7 +633,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "#careers-form-status"
             );
 
-            const maxFileSize = 5 * 1024 * 1024;
+            const maxFileSize = 2 * 1024 * 1024;
 
             const allowedExtensions = [".pdf", ".docx"];
 
@@ -666,7 +666,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
 
                     if (file.size > maxFileSize) {
-                        return "Your résumé must be 5 MB or smaller.";
+                        return "Your résumé must be 2 MB or smaller.";
                     }
 
                     if (file.size === 0) {

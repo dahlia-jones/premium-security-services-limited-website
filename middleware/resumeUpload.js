@@ -6,7 +6,7 @@ const path = require("path");
 // PSSL RÉSUMÉ UPLOAD CONFIGURATION
 // ==========================================
 
-const MAX_FILE_SIZE = 3 * 1024 * 1024;
+const MAX_FILE_SIZE = 2 * 1024 * 1024;
 
 const allowedExtensions = new Set([
     ".pdf",
@@ -81,7 +81,7 @@ function uploadResume(req, res, next) {
 
             if (error.code === "LIMIT_FILE_SIZE") {
                 message =
-                    "Your résumé must be 3 MB or smaller.";
+                    "Your résumé must be 2 MB or smaller.";
             } else if (
                 error.code === "LIMIT_UNEXPECTED_FILE" ||
                 error.code === "LIMIT_FILE_COUNT"

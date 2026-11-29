@@ -2,7 +2,7 @@
 const path = require("path");
 const yauzl = require("yauzl");
 
-const MAX_FILE_SIZE = 3 * 1024 * 1024;
+const MAX_FILE_SIZE = 2 * 1024 * 1024;
 const MAX_ZIP_ENTRIES = 1000;
 const MAX_UNCOMPRESSED_SIZE = 25 * 1024 * 1024;
 
@@ -142,7 +142,7 @@ async function validateResume(file) {
     ) {
         return {
             valid: false,
-            error: "Your résumé must be 3 MB or smaller."
+            error: "Your résumé must be 2 MB or smaller."
         };
     }
 
