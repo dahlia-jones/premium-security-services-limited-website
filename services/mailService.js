@@ -1,55 +1,12 @@
 
-const nodemailer = require("nodemailer");
+/* ==========================================
+   PSSL EMAIL DELIVERY SERVICE
+   GoDaddy Node.js Hosting
+   ========================================== */
 
-// ==========================================
-// PSSL EMAIL DELIVERY SERVICE
-// ==========================================
-
-function createMailTransporter() {
-
-    const requiredSettings = [
-        "SMTP_HOST",
-        "SMTP_PORT",
-        "SMTP_USER",
-        "SMTP_PASSWORD",
-        "MAIL_FROM"
-    ];
-
-    const missingSettings = requiredSettings.filter(
-        setting => !process.env[setting]
-    );
-
-    if (missingSettings.length > 0) {
-        throw new Error(
-            "Email service is not fully configured."
-        );
-    }
-
-    const port = Number(process.env.SMTP_PORT);
-
-    if (!Number.isInteger(port) || port < 1 || port > 65535) {
-        throw new Error("Invalid SMTP port configuration.");
-    }
-
-    return nodemailer.createTransport({
-        host: process.env.SMTP_HOST,
-        port: port,
-
-        // Port 465 uses TLS immediately.
-        // Port 587 normally uses STARTTLS.
-        secure: port === 465,
-        requireTLS: port !== 465,
-
-        auth: {
-            user: process.env.SMTP_USER,
-            pass: process.env.SMTP_PASSWORD
-        },
-
-        connectionTimeout: 10000,
-        greetingTimeout: 10000,
-        socketTimeout: 20000
-    });
-}
+// GoDaddy's internal email gateway
+const EMAIL_GATEWAY_URL =
+    "http://127.0.0.1:2525/api/email/send";
 
 // ==========================================
 // SEND EMAIL
@@ -64,35 +21,98 @@ async function sendEmail({
     attachments = []
 }) {
 
-    if (!to || !subject || !text) {
+    // ======================================
+    // VALIDATE REQUIRED INFORMATION
+    // ======================================
+
+    if (!to || !subject || (!text && !html)) {
         throw new Error("Missing required email information.");
     }
 
-    const transporter = createMailTransporter();
+    // Careers attachments need separate handling
+    // because GoDaddy has a 2 MB attachment limit.
+    if (attachments.length > 0) {
+        throw new Error(
+            "RESUME_ATTACHMENT_DELIVERY_NOT_CONFIGURED"
+        );
+    }
 
-    return await transporter.sendMail({
-        from: process.env.MAIL_FROM,
-        to,
+    // ======================================
+    // BUILD EMAIL MESSAGE
+    // ======================================
+
+    const recipients = Array.isArray(to) ? to : [to];
+
+    const payload = {
+        to: recipients,
         subject,
-        text,
+        ...(text ? { text } : {}),
         ...(html ? { html } : {}),
-        ...(replyTo ? { replyTo } : {}),
-        ...(attachments ? { attachments } : {})
+        ...(replyTo ? { replyTo } : {})
+    };
+
+    // ======================================
+    // SEND THROUGH GODADDY
+    // ======================================
+
+    let response;
+
+    try {
+        response = await fetch(EMAIL_GATEWAY_URL, {
+            method: "POST",
+            headers: {
+                "content-type": "application/json"
+            },
+            body: JSON.stringify(payload),
+            signal: AbortSignal.timeout(30000)
+        });
+    } catch (error) {
+
+        console.error("GoDaddy gateway connection error:", {
+            code: error.cause?.code || null,
+            name: error.name
+        });
+
+        throw new Error("EMAIL_GATEWAY_UNAVAILABLE");
+    }
+
+    // ======================================
+    // CHECK RESPONSE
+    // ======================================
+
+    if (!response.ok) {
+        console.error(
+            "GoDaddy gateway HTTP error:",
+            response.status
+        );
+
+        throw new Error("EMAIL_GATEWAY_REJECTED");
+    }
+
+    let result;
+
+    try {
+        result = await response.json();
+    } catch {
+        throw new Error("INVALID_GATEWAY_RESPONSE");
+    }
+
+    if (result.success !== true) {
+        throw new Error("EMAIL_GATEWAY_REJECTED");
+    }
+
+    // Log the message ID for delivery troubleshooting.
+    console.log("PSSL email accepted by GoDaddy:", {
+        messageId: result.messageId || null
     });
+
+    return result;
 }
 
 // ==========================================
-// VERIFY SMTP CONNECTION
+// EXPORT EMAIL SERVICE
 // ==========================================
-
-async function verifyEmailConnection() {
-
-    const transporter = createMailTransporter();
-
-    return transporter.verify();
-}
 
 module.exports = {
-    sendEmail,
-    verifyEmailConnection
+    sendEmail
 };
