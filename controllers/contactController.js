@@ -159,11 +159,26 @@ Reply to this email to contact the sender.
 
     } catch (error) {
 
-        // Do not expose SMTP details to visitors
-        console.error(
-            "Contact enquiry email failed:",
-            error.code || "EMAIL_ERROR"
-        );
+        // ==========================================
+        // EMAIL ERROR DIAGNOSTICS
+        // ==========================================
+
+        // Log useful troubleshooting information.
+        // Never log SMTP passwords, API keys,
+        // full email contents or authentication headers.
+
+        console.error("Contact enquiry email failed:", {
+            code: error.code || "UNKNOWN",
+            originalCode: error.originalCode || null,
+            command: error.command || null,
+            responseCode: error.responseCode || null,
+            message: error.message,
+            causeCode: error.cause?.code || null
+        });
+
+        // ==========================================
+        // USER-FRIENDLY ERROR RESPONSE
+        // ==========================================
 
         return renderContact(503, [
             "We were unable to submit your enquiry at this time. Please try again later."
